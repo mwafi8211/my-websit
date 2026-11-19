@@ -20,6 +20,7 @@ import OrderTracking from "./components/OrderTracking";
 import FlyingHearts from "./components/FlyingHearts";
 import CursorGlow from "./components/CursorGlow";
 import LuckyDrawWidget from "./components/LuckyDrawWidget";
+import PrivacyPage from "./components/PrivacyPage";
 
 function HomePage() {
   return (
@@ -49,6 +50,7 @@ function PageContent() {
         {activePage === "products" && <ProductsPage />}
         {activePage === "contact" && <ContactPage />}
         {activePage === "wishlist" && <WishlistPage />}
+        {activePage === "privacy" && <PrivacyPage />}
       </motion.div>
     </AnimatePresence>
   );

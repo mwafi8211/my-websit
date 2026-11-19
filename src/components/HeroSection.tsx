@@ -104,6 +104,14 @@ export default function HeroSection() {
           <div className="bg-midnight-light/30 border border-velvet/20 rounded-[clamp(0.8rem,2.5vw,1.2rem)] p-[clamp(0.6rem,2vw,1rem)] flex items-center justify-center">
             <HeartShippingBanner />
           </div>
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            onClick={() => setActivePage("privacy")}
+          className="col-span-2 flex flex-col items-center justify-center gap-1 py-[clamp(1rem,3vw,1.5rem)] bg-gradient-to-r from-amber-700 to-yellow-400 rounded-[clamp(0.8rem,2.5vw,1.2rem)] text-black font-bold text-[clamp(0.85rem,2.3vw,1.1rem)] shadow-lg shadow-amber-400/30"
+          >
+            {lang === "ar" ? "خصوصيتك" : "Your Privacy"}
+          </motion.button>
         </div>
 
         <div className="mt-[clamp(2.6rem,8vw,4.2rem)] w-[min(96vw,600px)] mr-0 ml-auto">
