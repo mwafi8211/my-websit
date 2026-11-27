@@ -21,6 +21,7 @@ export default function CheckoutModal() {
   useEffect(() => { fetchLuckyDrawMinOrder(); }, []);
   const [paymentMethod, setPaymentMethod] = useState<'cod' | 'wallet'>('cod');
   const [address, setAddress] = useState('');
+  const [secondPhone, setSecondPhone] = useState('');
   const [governorate, setGovernorate] = useState('');
   const [couponInput, setCouponInput] = useState('');
   const [couponError, setCouponError] = useState('');
@@ -47,7 +48,7 @@ export default function CheckoutModal() {
     const id = 'ORD-' + Date.now().toString(36).toUpperCase();
     setOrderId(id);
     addOrder(
-      { id, items: [...cart], total, status: 'ordered', date: new Date().toLocaleDateString('ar-EG'), paymentMethod: paymentMethod === 'cod' ? (lang === 'ar' ? 'الدفع عند الاستلام' : 'Cash on Delivery') : (lang === 'ar' ? 'محفظة إلكترونية' : 'E-Wallet'), governorate, address, joinLuckyDraw },
+      { id, items: [...cart], total, status: 'ordered', date: new Date().toLocaleDateString('ar-EG'), paymentMethod: paymentMethod === 'cod' ? (lang === 'ar' ? 'الدفع عند الاستلام' : 'Cash on Delivery') : (lang === 'ar' ? 'محفظة إلكترونية' : 'E-Wallet'), governorate, address, joinLuckyDraw, secondPhone: secondPhone.trim() },
       paymentMethod === 'wallet' ? transferImageFile ?? undefined : undefined
     );
     clearCart(); clearDiscount(); setOrderPlaced(true);
@@ -111,6 +112,12 @@ export default function CheckoutModal() {
                     <textarea value={address} onChange={(e) => setAddress(e.target.value)} placeholder={lang === 'ar' ? 'الشارع، المنطقة...' : 'Street, area...'}
                       className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)] resize-none h-20" />
                   </div>
+
+                  <div>
+                    <label className="text-[clamp(0.65rem,1.8vw,0.8rem)] text-soft-white/70 block mb-2">📞 {lang === 'ar' ? 'رقم تليفون تاني (اختياري)' : 'Second phone (optional)'}</label>
+                    <input type="tel" value={secondPhone} onChange={(e) => setSecondPhone(e.target.value)} dir="ltr" placeholder="01xxxxxxxxx"
+                      className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)]" />
+                  </div>                  
 
                   <div className="bg-velvet/10 border border-velvet/30 rounded-xl p-4">
                     <label className="flex items-center gap-3 cursor-pointer">

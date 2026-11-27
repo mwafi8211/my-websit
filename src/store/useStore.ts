@@ -43,6 +43,7 @@ export interface Order {
   address?: string;
   paymentProofUrl?: string;
   joinLuckyDraw?: boolean;
+  secondPhone?: string;
 }
 
 export interface User {
@@ -250,6 +251,7 @@ export const useStore = create<StoreState>()(
               body: JSON.stringify({
                 name: user.name,
                 phone: user.phone,
+                secondPhone: order.secondPhone || '',
                 governorate: order.governorate,
                 address: order.address || '',
                 products: productsList,
