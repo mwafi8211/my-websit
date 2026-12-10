@@ -63,7 +63,7 @@ export default function HeartShippingProgress() {
           <p className={`text-[0.8rem] font-bold leading-tight ${isComplete ? 'text-velvet-light' : 'text-soft-white/75'}`}>
             {isComplete
               ? (lang === 'ar' ? '🎉 قلبك اكتمل! شحن مجاني' : '🎉 Heart complete! Free shipping')
-              : (lang === 'ar' ? `لسه ${remaining}ج وقلبك اكتمل` : `${remaining} EGP left to fill your heart`)}
+              : (lang === 'ar' ? `ناقصك ${remaining} ج.م وتحصل على شحن مجاني` : `${remaining} EGP to go for free shipping`)}
           </p>
           <div className="w-full h-1.5 bg-midnight-dark/60 rounded-full mt-1.5 overflow-hidden">
             <motion.div
