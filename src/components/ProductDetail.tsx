@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ShoppingCart, Heart, Star, ChevronRight, ChevronLeft } from 'lucide-react';
+import { X, ShoppingCart, Heart, ChevronRight, ChevronLeft } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { useProducts } from '../hooks/useProducts';
 import ProductCard from './ProductCard';
@@ -65,7 +65,7 @@ export default function ProductDetail() {
 
             <div className="flex-1 overflow-y-auto">
               <div className="grid md:grid-cols-2 gap-0">
-                <div className="relative">
+                <div className="relative rtl:md:order-2">
                   <div className="aspect-square relative overflow-hidden">
                     <AnimatePresence mode="wait">
                       <motion.img key={currentImage} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
@@ -101,16 +101,13 @@ export default function ProductDetail() {
                   )}
                 </div>
 
-                <div className="p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-6">
+                <div className="p-4 sm:p-6 md:p-8 space-y-4 sm:space-y-6 rtl:md:order-1">
                   <div>
                     <p className="text-velvet-light text-xs sm:text-sm font-medium mb-2">{lang === 'ar' ? selectedProduct.category : selectedProduct.categoryEn}</p>
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-soft-white font-heading">{lang === 'ar' ? selectedProduct.name : selectedProduct.nameEn}</h2>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} size={16} className={i < Math.floor(selectedProduct.rating) ? 'text-gold fill-gold' : 'text-soft-white/55'} />)}</div>
-                    <span className="text-soft-white/65 text-sm">({selectedProduct.rating})</span>
-                    <span className="text-soft-white/55">|</span>
-                    <span className="text-velvet-light text-sm">{selectedProduct.stock > 0 ? lang === 'ar' ? `متوفر (${selectedProduct.stock})` : `In Stock (${selectedProduct.stock})` : lang === 'ar' ? 'غير متوفر' : 'Out of Stock'}</span>
+                    <span className="text-velvet-light text-sm">{selectedProduct.stock > 0 ? (lang === 'ar' ? 'متوفر' : 'In Stock') : (lang === 'ar' ? 'غير متوفر' : 'Out of Stock')}</span>
                   </div>
                   <div className="flex items-baseline gap-3">
                     <span className="text-3xl sm:text-4xl font-bold text-rose-gold">{selectedProduct.price} {lang === 'ar' ? 'ج.م' : 'EGP'}</span>
