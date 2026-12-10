@@ -1,22 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  --color-midnight: #000000;
-  --color-midnight-light: #0d0d0d;
-  --color-midnight-dark: #000000;
-  --color-velvet: #EC008C;
-  --color-velvet-light: #FF1493;
-  --color-velvet-dark: #C71585;
-  --color-rose-gold: #FF69B4;
-  --color-rose-warm: #FF1493;
-  --color-rose-pink: #FFB6D9;
-  --color-cream: #F5F0E8;
-  --color-gold: #FF1493;
-  --color-gold-light: #FFB6D9;
-  --color-deep-red: #C71585;
-  --color-soft-white: #F5F0E8;
-  --font-heading: 'Playfair Display', serif;
-  --font-body: 'Tajawal', sans-serif;
+  --color-midnight: #08080c;
+  --color-midnight-light: #12121a;
+  --color-midnight-dark: #08080c;
+  --color-velvet: #e8177e;
+  --color-velvet-light: #ff5fa8;
+  --color-velvet-dark: #b3125f;
+  --color-rose-gold: #ff8fc0;
+  --color-rose-warm: #ff5fa8;
+  --color-rose-pink: #ffc9e3;
+  --color-cream: #f6f2ed;
+  --color-gold: #f2c879;
+  --color-gold-light: #ffe3b0;
+  --color-deep-red: #c2185b;
+  --color-soft-white: #f6f2ed;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-surface: #12121a;
+  --color-muted: #9e98a6;
+  --font-heading: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans Arabic', system-ui, sans-serif;
 }
 
 @layer base {
@@ -33,7 +36,7 @@ html {
 }
 
 body {
-  font-family: 'Tajawal', sans-serif;
+  font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
   background-color: #000000;
   color: #F5F0E8;
   direction: rtl;
@@ -100,4 +103,103 @@ body {
 .fluid-section {
   padding-block: clamp(2rem, 6vw, 5rem);
   padding-inline: clamp(0.75rem, 3vw, 2rem);
+}
+
+/* ---- design system v2 ---- */
+body {
+  background: var(--color-midnight);
+  color: var(--color-soft-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+.section {
+  padding-block: clamp(3.5rem, 7vw, 5.5rem);
+}
+
+.container-x {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-rose-gold);
+  background: rgba(232, 23, 126, 0.1);
+  border: 1px solid rgba(232, 23, 126, 0.22);
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+}
+
+.h-display {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  line-height: 1.15;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.h-section {
+  font-size: clamp(1.5rem, 3.2vw, 2.15rem);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.lead {
+  font-size: clamp(0.95rem, 1.6vw, 1.0625rem);
+  line-height: 1.8;
+  color: rgba(246, 242, 237, 0.72);
+}
+
+.muted {
+  color: rgba(246, 242, 237, 0.6);
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 1.5rem;
+  border-radius: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+}
+
+.btn-primary {
+  background: var(--color-velvet);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--color-velvet-light);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-soft-white);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.38);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.text-accent {
+  color: var(--color-rose-gold);
 }

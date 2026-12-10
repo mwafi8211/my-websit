@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
 import { useStore } from '../store/useStore';
 import { supabase } from '../lib/supabase';
 
@@ -17,25 +16,24 @@ export default function StatsSection() {
 
   const stats = [
     productCount && productCount > 0
-      ? { value: `${productCount}`, labelAr: 'منتج', labelEn: 'Products', icon: '🎁' }
-      : { value: 'هدايا', labelAr: 'منتجات مختارة', labelEn: 'Curated gifts', icon: '🎁' },
-    { value: '2-5', labelAr: 'أيام توصيل', labelEn: 'Days delivery', icon: '🚚' },
-    { value: 'سرى', labelAr: 'تغليف', labelEn: 'Discreet packing', icon: '🔒' },
-    { value: 'COD', labelAr: 'الدفع عند الاستلام', labelEn: 'Cash on delivery', icon: '💵' },
+      ? { value: `${productCount}`, labelAr: 'منتج متاح', labelEn: 'Products' }
+      : { value: '—', labelAr: 'منتجات مختارة', labelEn: 'Curated gifts' },
+    { value: '2-5', labelAr: 'أيام توصيل', labelEn: 'Days delivery' },
+    { value: 'سرى', labelAr: 'تغليف', labelEn: 'Discreet packing' },
+    { value: 'COD', labelAr: 'الدفع عند الاستلام', labelEn: 'Cash on delivery' },
   ];
 
   return (
-    <section className="py-[clamp(1.2rem,4vw,2.5rem)] relative overflow-hidden">
-      <div className="absolute inset-0 bg-gradient-to-r from-velvet-dark/20 via-deep-red/10 to-velvet-dark/20" />
-      <div className="fluid-wrap relative z-10">
-        <div className="grid grid-cols-4 gap-[clamp(0.4rem,2vw,1.5rem)]">
+    <section className="border-y border-line">
+      <div className="container-x">
+        <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-line rtl:md:divide-x-reverse">
           {stats.map((stat, index) => (
-            <motion.div key={index} initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }} className="text-center">
-              <span className="text-[clamp(1.1rem,3.5vw,1.8rem)] block mb-[clamp(0.1rem,0.4vw,0.2rem)]">{stat.icon}</span>
-              <p className="text-[clamp(0.9rem,3.5vw,1.8rem)] font-bold text-gradient font-heading">{stat.value}</p>
-              <p className="text-soft-white/65 text-[clamp(0.45rem,1.3vw,0.65rem)] mt-[clamp(0.05rem,0.2vw,0.1rem)]">{lang === 'ar' ? stat.labelAr : stat.labelEn}</p>
-            </motion.div>
+            <div key={index} className="py-6 md:py-8 px-4 text-center">
+              <p className="text-[clamp(1.35rem,2.6vw,1.85rem)] font-bold text-rose-gold leading-none mb-2">
+                {stat.value}
+              </p>
+              <p className="text-xs text-soft-white/55">{lang === 'ar' ? stat.labelAr : stat.labelEn}</p>
+            </div>
           ))}
         </div>
       </div>
