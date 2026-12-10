@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ShoppingCart, Heart, ChevronRight, ChevronLeft } from 'lucide-react';
+import { X, ShoppingCart, Heart, ChevronRight, ChevronLeft, Link2, Check } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { useProducts } from '../hooks/useProducts';
+import { productHash, productUrl } from '../lib/productLink';
 import ProductCard from './ProductCard';
 
 export default function ProductDetail() {
@@ -15,25 +16,53 @@ export default function ProductDetail() {
   const [quantity, setQuantity] = useState(1);
   const allImages = selectedProduct ? [selectedProduct.image, ...(selectedProduct.images || [])].filter(Boolean) : [];
 
+  const pushedRef = useRef(false);
+  const [copied, setCopied] = useState(false);
+
   useEffect(() => {
-    if (selectedProduct) {
-      document.body.style.overflow = 'hidden';
-      window.history.pushState({ modal: 'product' }, '');
-      const handlePopState = () => setSelectedProduct(null);
-      window.addEventListener('popstate', handlePopState);
-      return () => {
-        document.body.style.overflow = '';
-        window.removeEventListener('popstate', handlePopState);
-      };
-    } else {
+    if (!selectedProduct) {
       document.body.style.overflow = '';
       setCurrentImage(0);
       setQuantity(1);
+      setCopied(false);
+      return;
     }
+
+    document.body.style.overflow = 'hidden';
+    const hash = productHash(selectedProduct.id);
+    if (window.location.hash !== hash) {
+      window.history.pushState({ product: selectedProduct.id }, '', hash);
+      pushedRef.current = true;
+    } else {
+      pushedRef.current = false;
+    }
+
+    return () => {
+      document.body.style.overflow = '';
+    };
   }, [selectedProduct]);
 
   const handleClose = () => {
-    window.history.back();
+    if (pushedRef.current) {
+      pushedRef.current = false;
+      window.history.back();
+      return;
+    }
+    setSelectedProduct(null);
+    if (window.location.hash) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
+  const handleCopyLink = async () => {
+    const url = productUrl(selectedProduct.id);
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.prompt(lang === 'ar' ? 'انسخ رابط المنتج' : 'Copy product link', url);
+    }
   };
 
   if (!selectedProduct) return null;
@@ -62,6 +91,15 @@ export default function ProductDetail() {
               className="absolute top-3 left-3 sm:top-4 sm:left-4 z-10 p-2 glass-effect rounded-full hover:bg-velvet/20 transition-colors">
               <X size={18} className="text-soft-white" />
             </button>
+
+            <AnimatePresence>
+              {copied && (
+                <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}
+                  className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 rounded-full bg-emerald-600 px-4 py-2 text-sm font-semibold text-white shadow-lg">
+                  {lang === 'ar' ? 'اتنسخ رابط المنتج ✓' : 'Product link copied ✓'}
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             <div className="flex-1 overflow-y-auto">
               <div className="grid md:grid-cols-2 gap-0">
@@ -134,6 +172,12 @@ export default function ProductDetail() {
                       onClick={() => inWishlist ? removeFromWishlist(selectedProduct.id) : addToWishlist(selectedProduct)}
                       className={`w-12 sm:w-14 rounded-xl flex items-center justify-center border transition-all ${inWishlist ? 'bg-rose-pink/20 border-rose-pink/50' : 'bg-midnight-light/50 border-velvet/20 hover:border-rose-pink/50'}`}>
                       <Heart size={20} className={inWishlist ? 'text-rose-pink' : 'text-soft-white/60'} fill={inWishlist ? '#f0a6ca' : 'none'} />
+                    </motion.button>
+                    <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} onClick={handleCopyLink}
+                      aria-label={lang === 'ar' ? 'نسخ رابط المنتج' : 'Copy product link'}
+                      title={lang === 'ar' ? 'نسخ رابط المنتج' : 'Copy product link'}
+                      className={`w-12 sm:w-14 rounded-xl flex items-center justify-center border transition-all ${copied ? 'bg-emerald-500/20 border-emerald-400/50' : 'bg-midnight-light/50 border-velvet/20 hover:border-white/30'}`}>
+                      {copied ? <Check size={20} className="text-emerald-400" /> : <Link2 size={20} className="text-soft-white/60" />}
                     </motion.button>
                   </div>
                   <div className="grid grid-cols-2 gap-2 sm:gap-3 pt-4 border-t border-velvet/10">

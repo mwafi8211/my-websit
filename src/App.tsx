@@ -13,6 +13,7 @@ import ProductsPage from "./components/ProductsPage";
 import ContactPage from "./components/ContactPage";
 import WishlistPage from "./components/WishlistPage";
 import ProductDetail from "./components/ProductDetail";
+import ProductDeepLink from "./components/ProductDeepLink";
 import CartSidebar from "./components/CartSidebar";
 import CheckoutModal from "./components/CheckoutModal";
 import LoginModal from "./components/LoginModal";
@@ -86,6 +87,7 @@ export default function App() {
       <Footer />
       <CartSidebar />
       <ProductDetail />
+      <ProductDeepLink />
       <CheckoutModal />
       <LoginModal />
       <OrderTracking />
