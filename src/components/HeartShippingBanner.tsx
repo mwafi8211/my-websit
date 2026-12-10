@@ -50,11 +50,11 @@ export default function HeartShippingBanner() {
             <motion.p
               key={isComplete ? 'done' : remaining}
               initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }}
-className={`text-[clamp(0.6rem,1.6vw,0.75rem)] font-extrabold leading-tight ${isComplete ? 'text-velvet-light' : 'text-white'}`}
+className={`text-[clamp(0.75rem,1.6vw,0.85rem)] font-medium leading-tight ${isComplete ? 'text-velvet-light' : 'text-soft-white/75'}`}
             >
               {isComplete
-                ? (lang === 'ar' ? '💖 قلبك اكتمل والشحن بقى علينا!' : '💖 Your heart is full — shipping is on us!')
-                : (lang === 'ar' ? `لسه ${remaining}ج وقلبك يكتمل والشحن يبقى علينا` : `${remaining} EGP left to complete your heart & get free shipping`)}
+                ? (lang === 'ar' ? 'شحنك بقى مجاني ✅' : 'Free shipping unlocked ✅')
+                : (lang === 'ar' ? `ناقصك ${remaining} ج.م وتحصل على شحن مجاني` : `${remaining} EGP to go for free shipping`)}
             </motion.p>
             <div className="w-full h-[clamp(0.25rem,0.6vw,0.35rem)] bg-midnight-dark/60 rounded-full mt-[clamp(0.2rem,0.6vw,0.3rem)] overflow-hidden">
               <motion.div

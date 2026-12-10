@@ -17,8 +17,8 @@ export default function HeroSection() {
             backgroundImage: `url(https://images.pexels.com/photos/6207825/pexels-photo-6207825.jpeg?auto=compress&cs=tinysrgb&fit=crop&h=1200&w=1920)`,
           }}
         />
-        <div className="absolute inset-0 bg-midnight/80" />
-        <div className="absolute inset-0 bg-gradient-to-b from-midnight/90 via-midnight/70 to-midnight" />
+        <div className="absolute inset-0 bg-midnight/70" />
+        <div className="absolute inset-0 bg-gradient-to-b from-midnight/85 via-midnight/60 to-midnight" />
       </div>
 
       <div className="relative z-10 container-x">
