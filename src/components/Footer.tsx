@@ -32,7 +32,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-velvet/10 mt-4 pt-4 flex flex-col min-[640px]:flex-row items-center justify-between gap-2">
-          <p className="text-soft-white/20 text-[10px] text-center">© 2025 {lang === 'ar' ? 'السعادة الزوجية' : 'Marital Happiness'}</p>
+          <p className="text-soft-white/20 text-[10px] text-center">© {new Date().getFullYear()} {lang === 'ar' ? 'السعادة الزوجية' : 'Marital Happiness'}</p>
           <motion.p className="text-soft-white/20 text-[10px] flex items-center gap-1" animate={{ opacity: [0.3, 0.7, 0.3] }} transition={{ duration: 3, repeat: Infinity }}>
             {lang === 'ar' ? 'صنع بـ' : 'Made with'} <Heart className="w-2.5 h-2.5 text-rose-pink fill-rose-pink" />
           </motion.p>
