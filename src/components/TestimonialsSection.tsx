@@ -1,12 +1,16 @@
 import { motion } from 'framer-motion';
-import { Quote, User } from 'lucide-react';
+import { Quote } from 'lucide-react';
 import { useStore } from '../store/useStore';
+import review1 from '../assets/reviews/review-1.webp';
+import review2 from '../assets/reviews/review-2.webp';
+import review3 from '../assets/reviews/review-3.webp';
+import review4 from '../assets/reviews/review-4.webp';
 
-const testimonials = [
-  'استلمت الأوردر، جميل جداً والحاجة متغلفة كويس ووصلت كلها مظبوطة في المعاد اللي اتفقنا عليه. والمندوب إنسان زوق ومحترم جداً.',
-  'شكراً بجد، الأوردر وصل، تسلم إيدك والله.',
-  'الأوردر وصل في المعاد اللي اتفقنا عليه، شكراً جداً ليكم وللمندوب، محترم وزوق جداً.',
-  'الأوردر وصل وبجد حاجة حلوة أوي، والمندوب وصل في الوقت المحدد.',
+const reviews = [
+  { src: review1, alt: 'تقييم عميلة: استلمت الأوردر، جميل جداً والحاجة متغلفة كويس ووصلت كلها مظبوطة في المعاد اللي اتفقنا عليه. والمندوب إنسان زوق ومحترم جداً.' },
+  { src: review2, alt: 'تقييم عميلة: شكراً بجد، الأوردر وصل، تسلم إيدك والله.' },
+  { src: review3, alt: 'تقييم عميلة: الأوردر وصل في المعاد اللي اتفقنا عليه، شكراً جداً ليكم وللمندوب، محترم وزوق جداً.' },
+  { src: review4, alt: 'تقييم عميلة: الأوردر وصل وبجد حاجة حلوة أوي، والمندوب وصل في الوقت المحدد.' },
 ];
 
 export default function TestimonialsSection() {
@@ -26,34 +30,26 @@ export default function TestimonialsSection() {
             {lang === 'ar' ? 'تقييمات' : 'Reviews'}
           </div>
           <h2 className="h-section text-soft-white mb-2">
-            {lang === 'ar' ? 'آراء عميلاتنا' : 'What our customers say'}
+            {lang === 'ar' ? 'آراء العملاء' : 'What our customers say'}
           </h2>
           <p className="text-sm text-soft-white/55">
-            {lang === 'ar' ? 'كلام حقيقى من عميلات استلموا أوردراتهم' : 'Real words from customers who received their orders'}
+            {lang === 'ar' ? 'كلام حقيقى من عملاء استلموا أوردراتهم' : 'Real words from customers who received their orders'}
           </p>
         </motion.div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          {testimonials.map((quote, index) => (
-            <motion.div
+          {reviews.map((review, index) => (
+            <motion.img
               key={index}
+              src={review.src}
+              alt={review.alt}
+              loading="lazy"
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: index * 0.06 }}
-              className="card flex flex-col gap-4 p-5 sm:p-6"
-            >
-              <Quote className="h-6 w-6 text-gold/70" />
-              <p className="text-[0.95rem] leading-relaxed text-soft-white/85">{quote}</p>
-              <div className="mt-auto flex items-center gap-2.5 border-t border-line pt-4">
-                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-velvet/15">
-                  <User className="h-4 w-4 text-rose-gold" />
-                </span>
-                <span className="text-[0.8rem] font-medium text-soft-white/55">
-                  {lang === 'ar' ? 'عميلة' : 'Customer'}
-                </span>
-              </div>
-            </motion.div>
+              className="block aspect-[600/270] w-full rounded-2xl border border-line object-cover"
+            />
           ))}
         </div>
       </div>
