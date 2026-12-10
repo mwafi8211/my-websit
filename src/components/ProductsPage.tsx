@@ -25,13 +25,13 @@ export default function ProductsPage() {
   }, [selectedCategory, showOffersOnly, searchQuery, products]);
 
   return (
-    <section className="pt-[clamp(4rem,10vw,6.5rem)] pb-[clamp(2rem,5vw,4rem)]">
-      <div className="fluid-wrap">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-[clamp(1rem,4vw,2.5rem)]">
-          <h2 className="text-[clamp(1.4rem,5vw,2.5rem)] font-bold text-gradient font-heading mb-[clamp(0.3rem,1vw,0.5rem)]">
+    <section className="pt-[clamp(6rem,12vw,8rem)] pb-[clamp(2.5rem,5vw,4rem)]">
+      <div className="container-x">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8 text-center">
+          <h2 className="h-section text-soft-white mb-2">
             {lang === 'ar' ? 'منتجاتنا' : 'Our Products'}
           </h2>
-          <p className="text-soft-white/70 text-[clamp(0.65rem,1.8vw,0.85rem)]">{lang === 'ar' ? 'اكتشف مجموعتنا الحصرية' : 'Discover our exclusive collection'}</p>
+          <p className="text-sm text-soft-white/55">{lang === 'ar' ? 'اكتشف مجموعتنا الحصرية' : 'Discover our exclusive collection'}</p>
         </motion.div>
 
         <div className="mb-[1rem] -mx-[clamp(0.75rem,3vw,2rem)] px-[clamp(0.75rem,3vw,2rem)]">
@@ -39,7 +39,7 @@ export default function ProductsPage() {
             {categories.map(cat => (
               <motion.button key={cat.id} whileTap={{ scale: 0.97 }} onClick={() => setSelectedCategory(cat.id)}
                 className={`flex-shrink-0 flex items-center gap-2 h-[41px] px-5 rounded-[999px] text-[0.95rem] font-medium transition-all duration-300 ${
-                  selectedCategory === cat.id ? 'bg-gradient-to-r from-velvet to-velvet-light text-white shadow-lg shadow-velvet/30' : 'bg-midnight-light/50 text-soft-white/80 border border-velvet/10'
+                  selectedCategory === cat.id ? 'bg-velvet text-white' : 'bg-surface text-soft-white/65 border border-line hover:border-white/20'
                 }`}>
                 <span className="text-[1rem] leading-none">{cat.icon}</span>
                 <span className="whitespace-nowrap">{lang === 'ar' ? cat.name : cat.nameEn}</span>
@@ -51,17 +51,17 @@ export default function ProductsPage() {
         <div className="flex items-center justify-between mb-[1rem] gap-3">
           <motion.button whileTap={{ scale: 0.97 }} onClick={() => setShowOffersOnly(!showOffersOnly)}
             className={`flex items-center gap-2 h-[41px] px-5 rounded-[999px] text-[0.95rem] transition-all whitespace-nowrap ${
-              showOffersOnly ? 'bg-deep-red/30 text-rose-pink border border-deep-red/50' : 'bg-midnight-light/50 text-soft-white/80 border border-velvet/10'
+              showOffersOnly ? 'bg-velvet/15 text-rose-gold border border-velvet/40' : 'bg-surface text-soft-white/65 border border-line hover:border-white/20'
             }`}>
             <Filter className="w-[1rem] h-[1rem]" />
             {lang === 'ar' ? '🔥 العروض' : '🔥 Offers'}
           </motion.button>
-          <span className="text-soft-white/65 text-[clamp(0.6rem,1.6vw,0.75rem)]">{filteredProducts.length} {lang === 'ar' ? 'منتج' : 'items'}</span>
+          <span className="text-xs text-soft-white/45">{filteredProducts.length} {lang === 'ar' ? 'منتج' : 'items'}</span>
         </div>
 
         <AnimatePresence mode="wait">
           <motion.div key={selectedCategory + showOffersOnly + searchQuery} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="grid grid-cols-2 min-[480px]:grid-cols-3 min-[768px]:grid-cols-4 gap-[clamp(0.4rem,1.8vw,1.2rem)]">
+            className="grid grid-cols-2 gap-3 min-[480px]:grid-cols-3 min-[768px]:grid-cols-4 sm:gap-4">
             {filteredProducts.map((product, index) => <ProductCard key={product.id} product={product} index={index} />)}
           </motion.div>
         </AnimatePresence>
