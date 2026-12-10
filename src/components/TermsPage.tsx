@@ -146,9 +146,11 @@ export default function TermsPage() {
               <SectionHeading>{s.title}</SectionHeading>
               <ul className="space-y-3">
                 {s.lines.map((line) => (
-                  <li key={line} className="flex gap-3 text-soft-white/70 text-sm leading-relaxed">
-                    <span className="text-rose-gold mt-1">•</span>
-                    <span>{line}</span>
+                  <li
+                    key={line}
+                    className="list-disc ms-5 ps-1 marker:text-rose-gold text-soft-white/70 text-sm leading-relaxed"
+                  >
+                    {line}
                   </li>
                 ))}
               </ul>
