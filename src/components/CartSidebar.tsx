@@ -4,7 +4,7 @@ import { useStore } from '../store/useStore';
 import HeartShippingProgress from './HeartShippingProgress';
 
 export default function CartSidebar() {
-  const { lang, cart, showCart, setShowCart, removeFromCart, updateQuantity, setShowCheckout, setShowLogin, user } = useStore();
+  const { lang, cart, showCart, setShowCart, removeFromCart, updateQuantity, setShowCheckout } = useStore();
   const total = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
   return (
@@ -75,7 +75,7 @@ export default function CartSidebar() {
                   <span className="text-[1.6rem] leading-none font-extrabold text-rose-gold">{total} {lang === 'ar' ? 'ج.م' : 'EGP'}</span>
                 </div>
                 <motion.button whileTap={{ scale: 0.98 }}
-                  onClick={() => { if (!user) { setShowLogin(true); } else { setShowCheckout(true); } setShowCart(false); }}
+                  onClick={() => { setShowCheckout(true); setShowCart(false); }}
                   className="w-full min-h-[50px] py-3 bg-gradient-to-r from-velvet-dark via-velvet to-velvet-light rounded-2xl text-white font-extrabold text-[1rem] shadow-lg shadow-velvet/30 border border-velvet-light/20">
                   {lang === 'ar' ? 'إتمام الشراء' : 'Checkout'}
                 </motion.button>

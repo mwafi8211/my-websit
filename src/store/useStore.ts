@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { supabase } from '../lib/supabase';
+import { supabase, SUPABASE_URL, SUPABASE_ANON_KEY } from '../lib/supabase';
 
 export interface Product {
   id: number;
@@ -44,6 +44,8 @@ export interface Order {
   paymentProofUrl?: string;
   joinLuckyDraw?: boolean;
   secondPhone?: string;
+  customerName?: string;
+  customerPhone?: string;
 }
 
 export interface User {
@@ -73,7 +75,7 @@ interface StoreState {
   removeFromWishlist: (productId: number) => void;
   isInWishlist: (productId: number) => boolean;
   orders: Order[];
-  addOrder: (order: Order, proofFile?: File) => void;
+  addOrder: (order: Order, proofFile?: File) => Promise<{ ok: boolean; error?: string; id?: string; total?: number }>;
   removeOrder: (orderId: string) => void;
   discountCode: string;
   discountPercentage: number;
@@ -113,7 +115,13 @@ export const useStore = create<StoreState>()(
   persist(
     (set, get) => ({
       lang: 'ar',
-      setLang: (lang) => set({ lang }),
+      setLang: (lang) => {
+        if (typeof document !== 'undefined') {
+          document.documentElement.lang = lang;
+          document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        }
+        set({ lang });
+      },
 
       user: null,
       setUser: (user) => set({ user }),
@@ -175,68 +183,54 @@ export const useStore = create<StoreState>()(
           }
         }
 
-        const finalOrder = { ...order, status: finalStatus, paymentProofUrl };
-        set({ orders: [...get().orders, finalOrder] });
-
-        // حفظ الأوردر في Supabase
         const user = get().user;
-        if (!user) return;
+        const customerName = (order.customerName || user?.name || '').trim();
+        const customerPhone = (order.customerPhone || user?.phone || '').trim();
+        const isWallet = /محفظة|wallet/i.test(order.paymentMethod || '');
 
+        // الأوردر بيتبعت للفانكشن: هى اللى بتحسب الإجمالى وتعمل اليوزر وتربط الأوردر بالموبايل
+        let createdId = order.id;
+        let serverTotal = order.total;
         try {
-          // جيب أو أنشئ المستخدم
-          let userId = null;
-          const { data: existingUser } = await supabase
-            .from('users')
-            .select('id')
-            .eq('phone', user.phone)
-            .single();
-
-          if (existingUser) {
-            userId = existingUser.id;
-          } else {
-            const { data: newUser } = await supabase
-              .from('users')
-              .insert({ name: user.name, phone: user.phone, age: user.age })
-              .select('id')
-              .single();
-            userId = newUser?.id;
-          }
-
-          // حفظ الأوردر
-          await supabase.from('orders').insert({
-            id: order.id,
-            user_id: userId,
-            total: order.total,
-            status: finalStatus,
-            payment_method: order.paymentMethod,
-            payment_proof_url: paymentProofUrl || null,
+          const res = await fetch(`${SUPABASE_URL}/functions/v1/store-order`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              apikey: SUPABASE_ANON_KEY,
+              Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+            },
+            body: JSON.stringify({
+              order: {
+                customer_name: customerName,
+                customer_phone: customerPhone,
+                customer_phone2: (order.secondPhone || '').trim(),
+                governorate: order.governorate || '',
+                address: order.address || '',
+                payment_method: isWallet ? 'wallet' : 'cod',
+                shipping_mode: 'calc',
+                ...(get().discountCode ? { discount_code: get().discountCode } : {}),
+                ...(paymentProofUrl ? { payment_proof_url: paymentProofUrl } : {}),
+                ...(order.joinLuckyDraw ? { join_lucky_draw: true } : {}),
+              },
+              items: order.items.map(item => ({ product_id: item.product.id, qty: item.quantity })),
+            }),
           });
 
-          // حفظ تفاصيل الأوردر
-          const items = order.items.map(item => ({
-            order_id: order.id,
-            product_id: item.product.id,
-            product_name: item.product.name,
-            product_image: item.product.image,
-            quantity: item.quantity,
-            price: item.product.price,
-          }));
-
-          await supabase.from('order_items').insert(items);
-
-          // تسجيل في السحب الشهري لو العميل مفعّل ده والطلب فوق الحد الأدنى
-          if (order.joinLuckyDraw && order.total >= get().luckyDrawMinOrder) {
-            await supabase.from('lucky_draw_entries').insert({
-              order_id: order.id,
-              user_id: userId,
-              name: user.name,
-              phone: user.phone,
-              order_total: order.total,
-            });
+          const data = await res.json().catch(() => null);
+          if (!res.ok) {
+            console.error('store-order failed:', res.status, data);
+            return { ok: false as const, error: (data && data.error) || 'server' };
           }
+          if (data?.id) createdId = data.id;
+          if (typeof data?.total === 'number') serverTotal = data.total;
         } catch (err) {
-          console.error('Error saving order:', err);
+          console.error('Error creating order:', err);
+          return { ok: false as const, error: 'network' };
         }
+
+        const finalOrder = { ...order, id: createdId, total: serverTotal, status: finalStatus, paymentProofUrl };
+        set({ orders: [...get().orders, finalOrder] });
+
         // بعت كل الأوردرات لشيت المحافظات (بما فيهم القاهرة والجيزة، هيتفرقوا في تاب تاني جوه نفس الشيت)
         try {
           if (order.governorate) {
@@ -249,8 +243,8 @@ export const useStore = create<StoreState>()(
               mode: 'no-cors',
               headers: { 'Content-Type': 'text/plain' },
               body: JSON.stringify({
-                name: user.name,
-                phone: user.phone,
+                name: customerName,
+                phone: customerPhone,
                 secondPhone: order.secondPhone || '',
                 governorate: order.governorate,
                 address: order.address || '',
@@ -262,7 +256,10 @@ export const useStore = create<StoreState>()(
         } catch (err) {
           console.error('Error sending order to Google Sheet:', err);
         }
+
+        return { ok: true as const, id: createdId, total: serverTotal };
       },
+
       removeOrder: (orderId) => set({ orders: get().orders.filter(o => o.id !== orderId) }),
 
       discountCode: '',

@@ -19,10 +19,18 @@ export default function CheckoutModal() {
   const [joinLuckyDraw, setJoinLuckyDraw] = useState(false);
 
   useEffect(() => { fetchLuckyDrawMinOrder(); }, []);
+  useEffect(() => {
+    if (user?.name) setCustomerName(prev => prev || user.name);
+    if (user?.phone) setCustomerPhone(prev => prev || user.phone);
+  }, [user?.name, user?.phone]);
   const [paymentMethod, setPaymentMethod] = useState<'cod' | 'wallet'>('cod');
   const [address, setAddress] = useState('');
   const [secondPhone, setSecondPhone] = useState('');
   const [governorate, setGovernorate] = useState('');
+  const [customerName, setCustomerName] = useState(user?.name || '');
+  const [customerPhone, setCustomerPhone] = useState(user?.phone || '');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState('');
   const [couponInput, setCouponInput] = useState('');
   const [couponError, setCouponError] = useState('');
   const [orderPlaced, setOrderPlaced] = useState(false);
@@ -41,21 +49,29 @@ export default function CheckoutModal() {
   const handleCopyNumber = () => { navigator.clipboard.writeText(settings.wallet_number); setCopied(true); setTimeout(() => setCopied(false), 2000); };
   const handleImageUpload = (e: React.ChangeEvent<HTMLInputElement>) => { const file = e.target.files?.[0]; if (file) { setTransferImageFile(file); const reader = new FileReader(); reader.onloadend = () => setTransferImage(reader.result as string); reader.readAsDataURL(file); } };
 
-  const handlePlaceOrder = () => {
+  const handlePlaceOrder = async () => {
     if (!address || !governorate) return;
+    if (customerName.trim().length < 2 || customerPhone.trim().length < 10) return;
     if (paymentMethod === 'wallet' && !transferImage) return;
     if (joinLuckyDraw && total < luckyDrawMinOrder) return;
     const id = 'ORD-' + Date.now().toString(36).toUpperCase();
-    setOrderId(id);
-    addOrder(
-      { id, items: [...cart], total, status: 'ordered', date: new Date().toLocaleDateString('ar-EG'), paymentMethod: paymentMethod === 'cod' ? (lang === 'ar' ? 'الدفع عند الاستلام' : 'Cash on Delivery') : (lang === 'ar' ? 'محفظة إلكترونية' : 'E-Wallet'), governorate, address, joinLuckyDraw, secondPhone: secondPhone.trim() },
+    setSubmitting(true);
+    setSubmitError('');
+    const result = await addOrder(
+      { id, items: [...cart], total, status: 'ordered', date: new Date().toLocaleDateString('ar-EG'), paymentMethod: paymentMethod === 'cod' ? (lang === 'ar' ? 'الدفع عند الاستلام' : 'Cash on Delivery') : (lang === 'ar' ? 'محفظة إلكترونية' : 'E-Wallet'), governorate, address, joinLuckyDraw, secondPhone: secondPhone.trim(), customerName: customerName.trim(), customerPhone: customerPhone.trim() },
       paymentMethod === 'wallet' ? transferImageFile ?? undefined : undefined
     );
+    setSubmitting(false);
+    if (!result.ok) {
+      setSubmitError(lang === 'ar' ? 'مقدرناش نسجل الأوردر. جرّب تاني، أو كلّمنا على واتساب.' : "We couldn't place your order. Please try again, or message us on WhatsApp.");
+      return;
+    }
+    setOrderId(result.id || id);
     clearCart(); clearDiscount(); setOrderPlaced(true);
   };
 
-  const handleClose = () => { clearDiscount(); setShowCheckout(false); setOrderPlaced(false); setOrderId(''); setAddress(''); setGovernorate(''); setCouponInput(''); setCouponError(''); setTransferImage(null); setTransferImageFile(null); };
-  const canPlaceOrder = address && governorate && (paymentMethod === 'cod' || (paymentMethod === 'wallet' && transferImage)) && !(joinLuckyDraw && total < luckyDrawMinOrder);
+  const handleClose = () => { clearDiscount(); setShowCheckout(false); setOrderPlaced(false); setOrderId(''); setAddress(''); setGovernorate(''); setCouponInput(''); setCouponError(''); setTransferImage(null); setTransferImageFile(null); setSubmitError(''); setSubmitting(false); };
+  const canPlaceOrder = customerName.trim().length >= 2 && customerPhone.trim().length >= 10 && address && governorate && (paymentMethod === 'cod' || (paymentMethod === 'wallet' && transferImage)) && !(joinLuckyDraw && total < luckyDrawMinOrder);
 
   return (
     <AnimatePresence>
@@ -93,9 +109,17 @@ export default function CheckoutModal() {
                 </motion.div>
               ) : (
                 <div className="space-y-[clamp(0.75rem,2.5vw,1.25rem)]">
-                  <div className="bg-midnight-light/30 rounded-xl p-[clamp(0.6rem,2vw,1rem)] border border-velvet/10">
-                    <p className="text-[clamp(0.65rem,1.8vw,0.8rem)] text-soft-white/60 mb-1">{lang === 'ar' ? 'الاسم' : 'Name'}: <span className="text-soft-white font-bold">{user?.name}</span></p>
-                    <p className="text-[clamp(0.65rem,1.8vw,0.8rem)] text-soft-white/60">{lang === 'ar' ? 'الهاتف' : 'Phone'}: <span className="text-soft-white font-bold" dir="ltr">{user?.phone}</span></p>
+                  <div className="grid grid-cols-1 gap-3 bg-midnight-light/30 rounded-xl p-[clamp(0.6rem,2vw,1rem)] border border-velvet/10">
+                    <div>
+                      <label className="text-[clamp(0.65rem,1.8vw,0.8rem)] text-soft-white/70 block mb-2">{lang === 'ar' ? 'الاسم' : 'Name'}</label>
+                      <input type="text" value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder={lang === 'ar' ? 'اسمك...' : 'Your name...'}
+                        className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)]" />
+                    </div>
+                    <div>
+                      <label className="text-[clamp(0.65rem,1.8vw,0.8rem)] text-soft-white/70 block mb-2">{lang === 'ar' ? 'رقم الموبايل' : 'Mobile number'}</label>
+                      <input type="tel" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} dir="ltr" placeholder="01xxxxxxxxx"
+                        className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)]" />
+                    </div>
                   </div>
 
                   <div>
@@ -194,9 +218,12 @@ export default function CheckoutModal() {
                     </div>
                   </div>
 
-                  <motion.button whileTap={{ scale: 0.98 }} onClick={handlePlaceOrder} disabled={!canPlaceOrder}
+                  {submitError && (
+                    <p className="text-rose-warm text-[clamp(0.7rem,2vw,0.85rem)] text-center leading-relaxed">{submitError}</p>
+                  )}
+                  <motion.button whileTap={{ scale: 0.98 }} onClick={handlePlaceOrder} disabled={!canPlaceOrder || submitting}
                     className="w-full py-3 bg-gradient-to-r from-velvet to-velvet-light rounded-xl text-white font-bold text-lg shadow-lg shadow-velvet/30 disabled:opacity-50 disabled:cursor-not-allowed">
-                    {lang === 'ar' ? '✨ تأكيد الطلب' : '✨ Place Order'}
+                    {submitting ? (lang === 'ar' ? 'جاري التسجيل...' : 'Placing...') : (lang === 'ar' ? '✨ تأكيد الطلب' : '✨ Place Order')}
                   </motion.button>
                 </div>
               )}
