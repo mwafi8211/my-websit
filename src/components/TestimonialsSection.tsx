@@ -37,7 +37,7 @@ export default function TestimonialsSection() {
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="scrollbar-hide -mx-1 flex snap-x snap-mandatory gap-4 overflow-x-auto px-1 pb-2">
           {reviews.map((review, index) => (
             <motion.img
               key={index}
@@ -48,7 +48,7 @@ export default function TestimonialsSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.35, delay: index * 0.06 }}
-              className="block aspect-[600/270] w-full rounded-2xl border border-line object-cover"
+              className="block w-[88%] shrink-0 snap-start aspect-[480/320] rounded-2xl border border-line object-cover sm:w-[calc(50%-0.5rem)] lg:w-[calc(33.333%-0.667rem)]"
             />
           ))}
         </div>
