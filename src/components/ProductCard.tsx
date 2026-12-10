@@ -36,7 +36,7 @@ export default function ProductCard({ product, index = 0 }: Props) {
         <img
           src={product.image}
           alt={lang === 'ar' ? product.name : product.nameEn}
-          className={`h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06] ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
+          className={`h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.04] ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}
           onLoad={() => setImageLoaded(true)}
           loading="lazy"
         />
