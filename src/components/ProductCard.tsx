@@ -9,9 +9,11 @@ export default function ProductCard({ product, index = 0 }: Props) {
   const { lang, addToCart, addToWishlist, removeFromWishlist, isInWishlist, setSelectedProduct, addFlyingHeart } = useStore();
   const [imageLoaded, setImageLoaded] = useState(false);
   const inWishlist = isInWishlist(product.id);
+  const outOfStock = !product.stock || product.stock <= 0;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (outOfStock) return;
     const rect = (e.target as HTMLElement).getBoundingClientRect();
     addFlyingHeart(rect.left + rect.width / 2, rect.top);
     addToCart(product);
@@ -87,10 +89,21 @@ export default function ProductCard({ product, index = 0 }: Props) {
         <div className="mt-2 flex gap-2">
           <button
             onClick={handleAddToCart}
-            className="flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg bg-velvet text-[0.75rem] font-semibold text-white transition-colors hover:bg-velvet-light"
+            disabled={outOfStock}
+            className={`flex h-9 flex-1 items-center justify-center gap-1.5 rounded-lg text-[0.75rem] font-semibold transition-colors ${
+              outOfStock
+                ? 'cursor-not-allowed bg-white/5 text-soft-white/40'
+                : 'bg-velvet text-white hover:bg-velvet-light'
+            }`}
           >
-            <ShoppingCart className="h-3.5 w-3.5" />
-            {lang === 'ar' ? 'أضف للسلة' : 'Add to cart'}
+            {outOfStock ? (
+              lang === 'ar' ? 'غير متوفر' : 'Out of stock'
+            ) : (
+              <>
+                <ShoppingCart className="h-3.5 w-3.5" />
+                {lang === 'ar' ? 'أضف للسلة' : 'Add to cart'}
+              </>
+            )}
           </button>
           <button
             onClick={(e) => { e.stopPropagation(); setSelectedProduct(product); }}

@@ -99,9 +99,11 @@ export default function ProductDetail() {
   if (!selectedProduct) return null;
 
   const inWishlist = isInWishlist(selectedProduct.id);
+  const outOfStock = !selectedProduct.stock || selectedProduct.stock <= 0;
   const similar = products.filter(p => p.category === selectedProduct.category && p.id !== selectedProduct.id).slice(0, 4);
 
   const handleAddToCart = (e: React.MouseEvent) => {
+    if (outOfStock) return;
     const rect = (e.target as HTMLElement).getBoundingClientRect();
     addFlyingHeart(rect.left + rect.width / 2, rect.top);
     for (let i = 0; i < quantity; i++) {
@@ -189,9 +191,9 @@ export default function ProductDetail() {
                   <div className="flex items-center gap-4">
                     <span className="text-soft-white/60 text-sm">{lang === 'ar' ? 'الكمية' : 'Quantity'}</span>
                     <div className="flex items-center gap-3 bg-midnight-light/50 rounded-xl px-3 py-2 border border-velvet/20">
-                      <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-8 h-8 rounded-lg bg-velvet/20 flex items-center justify-center hover:bg-velvet/40 transition-colors text-soft-white font-bold">-</button>
+                      <button onClick={() => setQuantity(Math.max(1, quantity - 1))} disabled={outOfStock} className={`w-8 h-8 rounded-lg bg-velvet/20 flex items-center justify-center transition-colors text-soft-white font-bold ${outOfStock ? 'cursor-not-allowed opacity-40' : 'hover:bg-velvet/40'}`}>-</button>
                       <span className="text-soft-white font-bold w-8 text-center">{quantity}</span>
-                      <button onClick={() => setQuantity(Math.min(selectedProduct.stock, quantity + 1))} className="w-8 h-8 rounded-lg bg-velvet/20 flex items-center justify-center hover:bg-velvet/40 transition-colors text-soft-white font-bold">+</button>
+                      <button onClick={() => setQuantity(Math.min(selectedProduct.stock, quantity + 1))} disabled={outOfStock} className={`w-8 h-8 rounded-lg bg-velvet/20 flex items-center justify-center transition-colors text-soft-white font-bold ${outOfStock ? 'cursor-not-allowed opacity-40' : 'hover:bg-velvet/40'}`}>+</button>
                     </div>
                   </div>
                   {copyFallback && (
@@ -202,9 +204,10 @@ export default function ProductDetail() {
                     </div>
                   )}
                   <div className="flex gap-3">
-                    <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={handleAddToCart}
-                      className="flex-1 py-3 sm:py-4 bg-gradient-to-r from-velvet to-velvet-light rounded-xl text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-velvet/30">
-                      <ShoppingCart size={18} />{lang === 'ar' ? 'أضف للسلة' : 'Add to Cart'}
+                    <motion.button whileHover={outOfStock ? undefined : { scale: 1.02 }} whileTap={outOfStock ? undefined : { scale: 0.98 }}
+                      onClick={handleAddToCart} disabled={outOfStock}
+                      className={`flex-1 py-3 sm:py-4 rounded-xl font-bold flex items-center justify-center gap-2 ${outOfStock ? 'cursor-not-allowed bg-white/5 text-soft-white/40' : 'bg-gradient-to-r from-velvet to-velvet-light text-white shadow-lg shadow-velvet/30'}`}>
+                      {outOfStock ? (lang === 'ar' ? 'غير متوفر' : 'Out of Stock') : (<><ShoppingCart size={18} />{lang === 'ar' ? 'أضف للسلة' : 'Add to Cart'}</>)}
                     </motion.button>
                     <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}
                       onClick={() => inWishlist ? removeFromWishlist(selectedProduct.id) : addToWishlist(selectedProduct)}
