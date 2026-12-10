@@ -71,6 +71,10 @@ body {
   border-bottom: 1px solid rgba(236, 0, 140, 0.3);
 }
 
+.drawer-solid {
+  background: #08080e;
+}
+
 .glass-effect {
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(14px);

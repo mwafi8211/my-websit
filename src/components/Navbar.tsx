@@ -115,7 +115,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className="fixed inset-0 bg-black/60 z-40 min-[640px]:hidden" />
             <motion.div initial={{ x: '100%' }} animate={{ x: 0 }} exit={{ x: '100%' }} transition={{ type: 'tween', duration: 0.3 }}
-              className="fixed top-0 right-0 h-full w-[70%] max-w-[280px] glass-effect border-l border-velvet/20 z-50 min-[640px]:hidden overflow-y-auto">
+              className="fixed top-0 right-0 h-full w-[70%] max-w-[280px] drawer-solid border-l border-velvet/20 z-50 min-[640px]:hidden overflow-y-auto">
               <div className="px-[clamp(0.8rem,3vw,1.2rem)] py-[clamp(1.2rem,4vw,1.8rem)] space-y-[clamp(0.3rem,1vw,0.5rem)] mt-[clamp(3rem,7vw,4.5rem)]">
                 {navItems.map(item => (
                   <button key={item.id} onClick={() => { setActivePage(item.id); setMobileMenuOpen(false); }}
