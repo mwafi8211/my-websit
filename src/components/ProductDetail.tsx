@@ -135,11 +135,11 @@ export default function ProductDetail() {
             <div className="flex-1 overflow-y-auto">
               <div className="grid md:grid-cols-2 gap-0">
                 <div className="relative rtl:md:order-2">
-                  <div className="aspect-square relative overflow-hidden">
+                  <div className="aspect-square relative overflow-hidden bg-midnight-light">
                     <AnimatePresence mode="wait">
                       <motion.img key={currentImage} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
                         src={allImages[currentImage]} alt={lang === 'ar' ? selectedProduct.name : selectedProduct.nameEn}
-                        className="w-full h-full object-cover" />
+                        className="w-full h-full object-contain" />
                     </AnimatePresence>
                     {allImages.length > 1 && (
                       <>
