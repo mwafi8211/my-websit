@@ -21,6 +21,7 @@ import FlyingHearts from "./components/FlyingHearts";
 import CursorGlow from "./components/CursorGlow";
 import LuckyDrawWidget from "./components/LuckyDrawWidget";
 import PrivacyPage from "./components/PrivacyPage";
+import TermsPage from "./components/TermsPage";
 
 function HomePage() {
   return (
@@ -51,6 +52,7 @@ function PageContent() {
         {activePage === "contact" && <ContactPage />}
         {activePage === "wishlist" && <WishlistPage />}
         {activePage === "privacy" && <PrivacyPage />}
+        {activePage === "terms" && <TermsPage />}
       </motion.div>
     </AnimatePresence>
   );

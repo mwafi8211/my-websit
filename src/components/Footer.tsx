@@ -18,7 +18,7 @@ export default function Footer() {
           <div>
             <h4 className="text-rose-gold font-bold text-xs mb-2">{lang === 'ar' ? 'روابط سريعة' : 'Quick Links'}</h4>
             <div className="space-y-1">
-              {[{ id: 'home', ar: 'الرئيسية', en: 'Home' }, { id: 'products', ar: 'المنتجات', en: 'Products' }, { id: 'contact', ar: 'تواصل معنا', en: 'Contact' }].map(link => (
+              {[{ id: 'home', ar: 'الرئيسية', en: 'Home' }, { id: 'products', ar: 'المنتجات', en: 'Products' }, { id: 'contact', ar: 'تواصل معنا', en: 'Contact' }, { id: 'privacy', ar: 'الخصوصية', en: 'Privacy' }, { id: 'terms', ar: 'الشروط والأحكام', en: 'Terms & Conditions' }].map(link => (
                 <button key={link.id} onClick={() => setActivePage(link.id)} className="block text-soft-white/65 text-xs hover:text-rose-gold transition-colors">{lang === 'ar' ? link.ar : link.en}</button>
               ))}
             </div>
