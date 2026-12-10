@@ -100,7 +100,7 @@ export default function Navbar() {
               <div className="relative">
                 <input type="text" value={searchQuery} onChange={(e) => { setSearchQuery(e.target.value); if (e.target.value) setActivePage('products'); }}
                   placeholder={lang === 'ar' ? 'ابحث عن منتج...' : 'Search...'}
-                  className="w-full bg-midnight-light/50 border border-velvet/30 rounded-[clamp(0.4rem,1.5vw,0.7rem)] px-[clamp(0.6rem,2vw,0.9rem)] py-[clamp(0.4rem,1.5vw,0.55rem)] text-soft-white placeholder:text-soft-white/30 focus:outline-none focus:border-velvet text-[clamp(0.7rem,1.8vw,0.85rem)]" />
+                  className="w-full bg-midnight-light/50 border border-velvet/30 rounded-[clamp(0.4rem,1.5vw,0.7rem)] px-[clamp(0.6rem,2vw,0.9rem)] py-[clamp(0.4rem,1.5vw,0.55rem)] text-soft-white placeholder:text-soft-white/60 focus:outline-none focus:border-velvet text-[clamp(0.7rem,1.8vw,0.85rem)]" />
                 <Search className="absolute top-1/2 -translate-y-1/2 left-[clamp(0.5rem,1.5vw,0.7rem)] text-velvet-light w-[clamp(0.8rem,2vw,0.9rem)] h-[clamp(0.8rem,2vw,0.9rem)]" />
               </div>
             </motion.div>

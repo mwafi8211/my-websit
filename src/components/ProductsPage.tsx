@@ -31,7 +31,7 @@ export default function ProductsPage() {
           <h2 className="text-[clamp(1.4rem,5vw,2.5rem)] font-bold text-gradient font-heading mb-[clamp(0.3rem,1vw,0.5rem)]">
             {lang === 'ar' ? 'منتجاتنا' : 'Our Products'}
           </h2>
-          <p className="text-soft-white/50 text-[clamp(0.65rem,1.8vw,0.85rem)]">{lang === 'ar' ? 'اكتشف مجموعتنا الحصرية' : 'Discover our exclusive collection'}</p>
+          <p className="text-soft-white/70 text-[clamp(0.65rem,1.8vw,0.85rem)]">{lang === 'ar' ? 'اكتشف مجموعتنا الحصرية' : 'Discover our exclusive collection'}</p>
         </motion.div>
 
         <div className="mb-[1rem] -mx-[clamp(0.75rem,3vw,2rem)] px-[clamp(0.75rem,3vw,2rem)]">
@@ -56,7 +56,7 @@ export default function ProductsPage() {
             <Filter className="w-[1rem] h-[1rem]" />
             {lang === 'ar' ? '🔥 العروض' : '🔥 Offers'}
           </motion.button>
-          <span className="text-soft-white/40 text-[clamp(0.6rem,1.6vw,0.75rem)]">{filteredProducts.length} {lang === 'ar' ? 'منتج' : 'items'}</span>
+          <span className="text-soft-white/65 text-[clamp(0.6rem,1.6vw,0.75rem)]">{filteredProducts.length} {lang === 'ar' ? 'منتج' : 'items'}</span>
         </div>
 
         <AnimatePresence mode="wait">
@@ -69,7 +69,7 @@ export default function ProductsPage() {
         {filteredProducts.length === 0 && (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-[clamp(2rem,8vw,4rem)]">
             <p className="text-[clamp(1.8rem,6vw,3rem)] mb-[clamp(0.4rem,1.2vw,0.6rem)]">😔</p>
-            <p className="text-soft-white/50 text-[clamp(0.75rem,2vw,0.95rem)]">{lang === 'ar' ? 'لا توجد منتجات' : 'No products found'}</p>
+            <p className="text-soft-white/70 text-[clamp(0.75rem,2vw,0.95rem)]">{lang === 'ar' ? 'لا توجد منتجات' : 'No products found'}</p>
           </motion.div>
         )}
       </div>

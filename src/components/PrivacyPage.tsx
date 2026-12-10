@@ -57,7 +57,7 @@ export default function PrivacyPage() {
 
   if (!data) {
     return (
-      <div className="min-h-screen flex items-center justify-center text-soft-white/50">
+      <div className="min-h-screen flex items-center justify-center text-soft-white/70">
         جاري التحميل...
       </div>
     );

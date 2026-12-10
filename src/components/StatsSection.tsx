@@ -34,7 +34,7 @@ export default function StatsSection() {
               transition={{ delay: index * 0.1 }} className="text-center">
               <span className="text-[clamp(1.1rem,3.5vw,1.8rem)] block mb-[clamp(0.1rem,0.4vw,0.2rem)]">{stat.icon}</span>
               <p className="text-[clamp(0.9rem,3.5vw,1.8rem)] font-bold text-gradient font-heading">{stat.value}</p>
-              <p className="text-soft-white/40 text-[clamp(0.45rem,1.3vw,0.65rem)] mt-[clamp(0.05rem,0.2vw,0.1rem)]">{lang === 'ar' ? stat.labelAr : stat.labelEn}</p>
+              <p className="text-soft-white/65 text-[clamp(0.45rem,1.3vw,0.65rem)] mt-[clamp(0.05rem,0.2vw,0.1rem)]">{lang === 'ar' ? stat.labelAr : stat.labelEn}</p>
             </motion.div>
           ))}
         </div>

@@ -20,7 +20,7 @@ export default function CartSidebar() {
               <h3 className="text-[1.15rem] font-extrabold text-rose-gold flex items-center gap-2">
                 <ShoppingBag className="w-5 h-5" />
                 {lang === 'ar' ? 'السلة' : 'Cart'}
-                <span className="text-[0.85rem] text-soft-white/50">({cart.length})</span>
+                <span className="text-[0.85rem] text-soft-white/70">({cart.length})</span>
               </h3>
               <button onClick={() => setShowCart(false)} className="w-10 h-10 hover:bg-velvet/20 rounded-xl transition-colors flex items-center justify-center active:scale-95">
                 <X className="w-5 h-5 text-soft-white/70" />
@@ -33,7 +33,7 @@ export default function CartSidebar() {
               {cart.length === 0 ? (
                 <div className="text-center py-[clamp(2rem,8vw,4rem)]">
                   <p className="text-[clamp(1.8rem,7vw,2.8rem)] mb-[clamp(0.4rem,1.2vw,0.6rem)]">🛒</p>
-                  <p className="text-soft-white/40 text-[clamp(0.7rem,1.8vw,0.85rem)]">{lang === 'ar' ? 'السلة فارغة' : 'Cart is empty'}</p>
+                  <p className="text-soft-white/65 text-[clamp(0.7rem,1.8vw,0.85rem)]">{lang === 'ar' ? 'السلة فارغة' : 'Cart is empty'}</p>
                 </div>
               ) : (
                 <AnimatePresence>

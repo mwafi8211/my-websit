@@ -98,7 +98,7 @@ export default function CheckoutModal() {
                     <CheckCircle className="w-[clamp(2rem,6vw,2.5rem)] h-[clamp(2rem,6vw,2.5rem)] text-velvet-light" />
                   </motion.div>
                   <h4 className="text-[clamp(1rem,3vw,1.5rem)] font-bold text-soft-white mb-2">{lang === 'ar' ? 'شكراً لطلبك!' : 'Thank you!'}</h4>
-                  <p className="text-soft-white/50 text-[clamp(0.75rem,2vw,0.9rem)] mb-2">{lang === 'ar' ? 'رقم الطلب' : 'Order ID'}: <span className="text-rose-gold font-bold">{orderId}</span></p>
+                  <p className="text-soft-white/70 text-[clamp(0.75rem,2vw,0.9rem)] mb-2">{lang === 'ar' ? 'رقم الطلب' : 'Order ID'}: <span className="text-rose-gold font-bold">{orderId}</span></p>
                   <p className="text-soft-white/60 text-[clamp(0.7rem,2vw,0.85rem)] bg-midnight-light/30 rounded-xl p-4 mt-4">{lang === 'ar' ? `مرحباً ${customerName}، تم تأكيد الأوردر يا فندم 🔥
 مدة التوصيل من 2 لـ 5 أيام عمل 🚚💗
 
@@ -113,12 +113,12 @@ export default function CheckoutModal() {
                     <div>
                       <label className="text-[clamp(0.65rem,1.8vw,0.8rem)] text-soft-white/70 block mb-2">{lang === 'ar' ? 'الاسم' : 'Name'}</label>
                       <input type="text" value={customerName} onChange={(e) => setCustomerName(e.target.value)} placeholder={lang === 'ar' ? 'اسمك...' : 'Your name...'}
-                        className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)]" />
+                        className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/55 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)]" />
                     </div>
                     <div>
                       <label className="text-[clamp(0.65rem,1.8vw,0.8rem)] text-soft-white/70 block mb-2">{lang === 'ar' ? 'رقم الموبايل' : 'Mobile number'}</label>
                       <input type="tel" value={customerPhone} onChange={(e) => setCustomerPhone(e.target.value)} dir="ltr" placeholder="01xxxxxxxxx"
-                        className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)]" />
+                        className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/55 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)]" />
                     </div>
                   </div>
 
@@ -134,13 +134,13 @@ export default function CheckoutModal() {
                   <div>
                     <label className="text-[clamp(0.65rem,1.8vw,0.8rem)] text-soft-white/70 block mb-2">📍 {lang === 'ar' ? 'العنوان التفصيلي' : 'Address'}</label>
                     <textarea value={address} onChange={(e) => setAddress(e.target.value)} placeholder={lang === 'ar' ? 'الشارع، المنطقة...' : 'Street, area...'}
-                      className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)] resize-none h-20" />
+                      className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/55 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)] resize-none h-20" />
                   </div>
 
                   <div>
                     <label className="text-[clamp(0.65rem,1.8vw,0.8rem)] text-soft-white/70 block mb-2">📞 {lang === 'ar' ? 'رقم تليفون تاني (اختياري)' : 'Second phone (optional)'}</label>
                     <input type="tel" value={secondPhone} onChange={(e) => setSecondPhone(e.target.value)} dir="ltr" placeholder="01xxxxxxxxx"
-                      className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)]" />
+                      className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/55 focus:outline-none focus:border-velvet text-[clamp(0.7rem,2vw,0.85rem)]" />
                   </div>                  
 
                   <div className="bg-velvet/10 border border-velvet/30 rounded-xl p-4">
@@ -159,10 +159,10 @@ export default function CheckoutModal() {
                   <div>
                     <label className="text-[clamp(0.65rem,1.8vw,0.8rem)] text-soft-white/70 block mb-2">💰 {lang === 'ar' ? 'طريقة الدفع' : 'Payment'}</label>
                     <div className="grid grid-cols-2 gap-3">
-                      <button onClick={() => setPaymentMethod('cod')} className={`p-4 rounded-xl border transition-all text-center ${paymentMethod === 'cod' ? 'border-velvet bg-velvet/10 text-rose-gold' : 'border-velvet/10 text-soft-white/50'}`}>
+                      <button onClick={() => setPaymentMethod('cod')} className={`p-4 rounded-xl border transition-all text-center ${paymentMethod === 'cod' ? 'border-velvet bg-velvet/10 text-rose-gold' : 'border-velvet/10 text-soft-white/70'}`}>
                         <Truck className="mx-auto mb-2 w-5 h-5" /><p className="text-[clamp(0.6rem,1.7vw,0.8rem)] font-medium">{lang === 'ar' ? 'عند الاستلام' : 'COD'}</p>
                       </button>
-                      <button onClick={() => setPaymentMethod('wallet')} className={`p-4 rounded-xl border transition-all text-center ${paymentMethod === 'wallet' ? 'border-velvet bg-velvet/10 text-rose-gold' : 'border-velvet/10 text-soft-white/50'}`}>
+                      <button onClick={() => setPaymentMethod('wallet')} className={`p-4 rounded-xl border transition-all text-center ${paymentMethod === 'wallet' ? 'border-velvet bg-velvet/10 text-rose-gold' : 'border-velvet/10 text-soft-white/70'}`}>
                         <Wallet className="mx-auto mb-2 w-5 h-5" /><p className="text-[clamp(0.6rem,1.7vw,0.8rem)] font-medium">{lang === 'ar' ? 'محفظة' : 'E-Wallet'}</p>
                       </button>
                     </div>
@@ -195,7 +195,7 @@ export default function CheckoutModal() {
                     <label className="text-[clamp(0.65rem,1.8vw,0.8rem)] text-soft-white/70 flex items-center gap-1 mb-2"><Tag className="w-3.5 h-3.5" />{lang === 'ar' ? 'كود الخصم' : 'Discount'}</label>
                     <div className="flex gap-2">
                       <input type="text" value={couponInput} onChange={(e) => setCouponInput(e.target.value)} placeholder={lang === 'ar' ? 'كود الخصم...' : 'Code...'} dir="ltr"
-                        className="flex-1 bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-2 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-sm" />
+                        className="flex-1 bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-2 text-soft-white placeholder:text-soft-white/55 focus:outline-none focus:border-velvet text-sm" />
                       <button onClick={handleApplyCoupon} className="px-4 bg-velvet/30 border border-velvet/50 rounded-xl text-velvet-light text-sm font-medium hover:bg-velvet/50 transition-colors">{lang === 'ar' ? 'تطبيق' : 'Apply'}</button>
                     </div>
                     {couponError && <p className="text-rose-warm text-xs mt-1">{couponError}</p>}
@@ -206,14 +206,14 @@ export default function CheckoutModal() {
                     <h4 className="text-sm font-bold text-soft-white/70">{lang === 'ar' ? 'ملخص الطلب' : 'Summary'}</h4>
                     {cart.map(item => (
                       <div key={item.product.id} className="flex justify-between text-xs">
-                        <span className="text-soft-white/50 truncate flex-1">{lang === 'ar' ? item.product.name : item.product.nameEn} × {item.quantity}</span>
+                        <span className="text-soft-white/70 truncate flex-1">{lang === 'ar' ? item.product.name : item.product.nameEn} × {item.quantity}</span>
                         <span className="text-soft-white mr-2">{item.product.price * item.quantity} {lang === 'ar' ? 'ج.م' : 'EGP'}</span>
                       </div>
                     ))}
                     <div className="border-t border-velvet/10 pt-2 space-y-1">
-                      <div className="flex justify-between text-xs"><span className="text-soft-white/50">{lang === 'ar' ? 'المجموع' : 'Subtotal'}</span><span className="text-soft-white">{subtotal} {lang === 'ar' ? 'ج.م' : 'EGP'}</span></div>
+                      <div className="flex justify-between text-xs"><span className="text-soft-white/70">{lang === 'ar' ? 'المجموع' : 'Subtotal'}</span><span className="text-soft-white">{subtotal} {lang === 'ar' ? 'ج.م' : 'EGP'}</span></div>
                       {computedDiscount > 0 && <div className="flex justify-between text-xs"><span className="text-velvet-light">{lang === 'ar' ? 'الخصم' : 'Discount'}</span><span className="text-velvet-light">-{computedDiscount} {lang === 'ar' ? 'ج.م' : 'EGP'}</span></div>}
-                      <div className="flex justify-between text-xs"><span className="text-soft-white/50">{lang === 'ar' ? 'الشحن' : 'Shipping'}</span><span className={shipping === 0 ? 'text-velvet-light' : 'text-soft-white'}>{shipping === 0 ? (lang === 'ar' ? 'مجاني' : 'Free') : `${shipping} ${lang === 'ar' ? 'ج.م' : 'EGP'}`}</span></div>
+                      <div className="flex justify-between text-xs"><span className="text-soft-white/70">{lang === 'ar' ? 'الشحن' : 'Shipping'}</span><span className={shipping === 0 ? 'text-velvet-light' : 'text-soft-white'}>{shipping === 0 ? (lang === 'ar' ? 'مجاني' : 'Free') : `${shipping} ${lang === 'ar' ? 'ج.م' : 'EGP'}`}</span></div>
                       <div className="flex justify-between text-lg font-bold border-t border-velvet/10 pt-2"><span className="text-soft-white">{lang === 'ar' ? 'الإجمالي' : 'Total'}</span><span className="text-rose-gold">{total} {lang === 'ar' ? 'ج.م' : 'EGP'}</span></div>
                     </div>
                   </div>

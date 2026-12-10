@@ -14,12 +14,12 @@ export default function WishlistPage() {
             <Heart className="w-[clamp(1.4rem,5vw,2rem)] h-[clamp(1.4rem,5vw,2rem)] text-rose-pink" fill="#f0a6ca" />
             {lang === 'ar' ? 'المفضلة' : 'Wishlist'}
           </h2>
-          <p className="text-soft-white/50 text-[clamp(0.65rem,1.8vw,0.85rem)]">{lang === 'ar' ? 'المنتجات اللي حفظتها' : 'Products you saved'}</p>
+          <p className="text-soft-white/70 text-[clamp(0.65rem,1.8vw,0.85rem)]">{lang === 'ar' ? 'المنتجات اللي حفظتها' : 'Products you saved'}</p>
         </motion.div>
         {wishlist.length === 0 ? (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-center py-[clamp(2rem,8vw,4rem)]">
             <p className="text-[clamp(2.2rem,8vw,3.5rem)] mb-[clamp(0.6rem,2vw,0.9rem)]">💔</p>
-            <p className="text-soft-white/40 text-[clamp(0.8rem,2.2vw,1rem)] mb-[clamp(0.8rem,3vw,1.4rem)]">{lang === 'ar' ? 'لسه ما أضفت حاجة للمفضلة' : "You haven't added anything yet"}</p>
+            <p className="text-soft-white/65 text-[clamp(0.8rem,2.2vw,1rem)] mb-[clamp(0.8rem,3vw,1.4rem)]">{lang === 'ar' ? 'لسه ما أضفت حاجة للمفضلة' : "You haven't added anything yet"}</p>
             <motion.button whileTap={{ scale: 0.95 }} onClick={() => setActivePage('products')}
               className="px-[clamp(1.2rem,4vw,2rem)] py-[clamp(0.5rem,1.8vw,0.75rem)] bg-gradient-to-r from-velvet to-velvet-light rounded-full text-white font-bold text-[clamp(0.75rem,2vw,0.9rem)] shadow-lg shadow-velvet/30">
               {lang === 'ar' ? 'تصفح المنتجات' : 'Browse Products'}

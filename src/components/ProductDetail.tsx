@@ -107,14 +107,14 @@ export default function ProductDetail() {
                     <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-soft-white font-heading">{lang === 'ar' ? selectedProduct.name : selectedProduct.nameEn}</h2>
                   </div>
                   <div className="flex items-center gap-2">
-                    <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} size={16} className={i < Math.floor(selectedProduct.rating) ? 'text-gold fill-gold' : 'text-soft-white/20'} />)}</div>
-                    <span className="text-soft-white/40 text-sm">({selectedProduct.rating})</span>
-                    <span className="text-soft-white/20">|</span>
+                    <div className="flex">{[...Array(5)].map((_, i) => <Star key={i} size={16} className={i < Math.floor(selectedProduct.rating) ? 'text-gold fill-gold' : 'text-soft-white/55'} />)}</div>
+                    <span className="text-soft-white/65 text-sm">({selectedProduct.rating})</span>
+                    <span className="text-soft-white/55">|</span>
                     <span className="text-velvet-light text-sm">{selectedProduct.stock > 0 ? lang === 'ar' ? `متوفر (${selectedProduct.stock})` : `In Stock (${selectedProduct.stock})` : lang === 'ar' ? 'غير متوفر' : 'Out of Stock'}</span>
                   </div>
                   <div className="flex items-baseline gap-3">
                     <span className="text-3xl sm:text-4xl font-bold text-rose-gold">{selectedProduct.price} {lang === 'ar' ? 'ج.م' : 'EGP'}</span>
-                    {selectedProduct.oldPrice && <span className="text-lg text-soft-white/30 line-through">{selectedProduct.oldPrice} {lang === 'ar' ? 'ج.م' : 'EGP'}</span>}
+                    {selectedProduct.oldPrice && <span className="text-lg text-soft-white/60 line-through">{selectedProduct.oldPrice} {lang === 'ar' ? 'ج.م' : 'EGP'}</span>}
                   </div>
                   <div>
                     <h4 className="text-base font-bold text-soft-white/70 mb-2">{lang === 'ar' ? 'الوصف' : 'Description'}</h4>
@@ -140,8 +140,8 @@ export default function ProductDetail() {
                     </motion.button>
                   </div>
                   <div className="grid grid-cols-2 gap-2 sm:gap-3 pt-4 border-t border-velvet/10">
-                    <div className="text-center p-2 sm:p-3 bg-midnight-light/30 rounded-xl"><p className="text-3xl sm:text-4xl mb-1">📦</p><p className="text-xs sm:text-sm text-soft-white/40">{lang === 'ar' ? 'شحن سري' : 'Discreet Shipping'}</p></div>
-                    <div className="text-center p-2 sm:p-3 bg-midnight-light/30 rounded-xl"><p className="text-3xl sm:text-4xl mb-1">✅</p><p className="text-xs sm:text-sm text-soft-white/40">{lang === 'ar' ? 'ضمان الجودة' : 'Quality Guarantee'}</p></div>
+                    <div className="text-center p-2 sm:p-3 bg-midnight-light/30 rounded-xl"><p className="text-3xl sm:text-4xl mb-1">📦</p><p className="text-xs sm:text-sm text-soft-white/65">{lang === 'ar' ? 'شحن سري' : 'Discreet Shipping'}</p></div>
+                    <div className="text-center p-2 sm:p-3 bg-midnight-light/30 rounded-xl"><p className="text-3xl sm:text-4xl mb-1">✅</p><p className="text-xs sm:text-sm text-soft-white/65">{lang === 'ar' ? 'ضمان الجودة' : 'Quality Guarantee'}</p></div>
                   </div>
                 </div>
               </div>

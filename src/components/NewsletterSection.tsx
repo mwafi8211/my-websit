@@ -33,7 +33,7 @@ export default function NewsletterSection() {
             <h3 className="text-[1.25rem] font-bold text-gradient font-heading mb-2">
               {lang === 'ar' ? `مرحباً ${user.name}!` : `Welcome ${user.name}!`}
             </h3>
-            <p className="text-soft-white/40 text-[0.92rem]">{lang === 'ar' ? 'استمتع بالتسوق!' : 'Enjoy shopping!'}</p>
+            <p className="text-soft-white/65 text-[0.92rem]">{lang === 'ar' ? 'استمتع بالتسوق!' : 'Enjoy shopping!'}</p>
           </div>
         </motion.div>
       </section>
@@ -55,7 +55,7 @@ export default function NewsletterSection() {
           <h3 className="text-[1.25rem] font-bold text-gradient font-heading mb-2">
             {lang === 'ar' ? 'سجل معنا!' : 'Register Now!'}
           </h3>
-          <p className="text-soft-white/45 text-[0.9rem] mb-6 leading-relaxed">
+          <p className="text-soft-white/60 text-[0.9rem] mb-6 leading-relaxed">
             {lang === 'ar' ? 'سجل واستمتع بتجربة تسوق مميزة' : 'Register and enjoy shopping'}
           </p>
 
@@ -63,17 +63,17 @@ export default function NewsletterSection() {
             <div className="relative">
               <User className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-velvet-light pointer-events-none" />
               <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={lang === 'ar' ? 'اسمك...' : 'Name...'}
-                className="w-full bg-midnight-dark/60 border border-velvet/20 rounded-xl pr-11 pl-4 py-3.5 text-soft-white placeholder:text-soft-white/25 focus:outline-none focus:border-velvet-light text-[0.95rem] transition-colors" />
+                className="w-full bg-midnight-dark/60 border border-velvet/20 rounded-xl pr-11 pl-4 py-3.5 text-soft-white placeholder:text-soft-white/55 focus:outline-none focus:border-velvet-light text-[0.95rem] transition-colors" />
             </div>
             <div className="relative">
               <Phone className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-velvet-light pointer-events-none" />
               <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01XXXXXXXXX" dir="ltr"
-                className="w-full bg-midnight-dark/60 border border-velvet/20 rounded-xl pr-11 pl-4 py-3.5 text-soft-white placeholder:text-soft-white/25 focus:outline-none focus:border-velvet-light text-[0.95rem] text-right transition-colors" />
+                className="w-full bg-midnight-dark/60 border border-velvet/20 rounded-xl pr-11 pl-4 py-3.5 text-soft-white placeholder:text-soft-white/55 focus:outline-none focus:border-velvet-light text-[0.95rem] text-right transition-colors" />
             </div>
             <div className="relative">
               <Calendar className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-velvet-light pointer-events-none" />
               <input type="number" value={age} onChange={(e) => setAge(e.target.value)} placeholder={lang === 'ar' ? 'عمرك (18+)' : 'Age (18+)'} min="18"
-                className="w-full bg-midnight-dark/60 border border-velvet/20 rounded-xl pr-11 pl-4 py-3.5 text-soft-white placeholder:text-soft-white/25 focus:outline-none focus:border-velvet-light text-[0.95rem] transition-colors" />
+                className="w-full bg-midnight-dark/60 border border-velvet/20 rounded-xl pr-11 pl-4 py-3.5 text-soft-white placeholder:text-soft-white/55 focus:outline-none focus:border-velvet-light text-[0.95rem] transition-colors" />
             </div>
             {error && <p className="text-rose-warm text-[0.85rem] pt-1">{error}</p>}
             <motion.button type="submit" whileTap={{ scale: 0.95 }}
@@ -87,7 +87,7 @@ export default function NewsletterSection() {
               ✅ {lang === 'ar' ? 'تم التسجيل!' : 'Registered!'}
             </motion.p>
           )}
-          <p className="text-soft-white/25 text-[0.7rem] mt-5 leading-relaxed">{lang === 'ar' ? 'بتسجيلك أنت توافق أنك فوق 18 سنة' : 'By registering you confirm you are 18+'}</p>
+          <p className="text-soft-white/55 text-[0.7rem] mt-5 leading-relaxed">{lang === 'ar' ? 'بتسجيلك أنت توافق أنك فوق 18 سنة' : 'By registering you confirm you are 18+'}</p>
         </div>
       </motion.div>
     </section>

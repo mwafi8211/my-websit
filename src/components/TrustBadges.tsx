@@ -22,7 +22,7 @@ export default function TrustBadges() {
                 <badge.icon className="w-[clamp(1.5rem,4.5vw,2.2rem)] h-[clamp(1.5rem,4.5vw,2.2rem)] text-velvet-light" />
               </motion.div>
               <h4 className="text-[clamp(0.8rem,2.2vw,1.05rem)] font-bold text-soft-white mb-[clamp(0.15rem,0.5vw,0.25rem)]">{lang === 'ar' ? badge.titleAr : badge.titleEn}</h4>
-              <p className="text-[clamp(0.6rem,1.7vw,0.8rem)] text-soft-white/40">{lang === 'ar' ? badge.descAr : badge.descEn}</p>
+              <p className="text-[clamp(0.6rem,1.7vw,0.8rem)] text-soft-white/65">{lang === 'ar' ? badge.descAr : badge.descEn}</p>
             </motion.div>
           ))}
         </div>

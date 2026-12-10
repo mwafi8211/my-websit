@@ -13,7 +13,7 @@ export default function CategoriesSection() {
         <h2 className="text-[clamp(1.4rem,5vw,2.5rem)] font-bold text-gradient font-heading mb-[clamp(0.3rem,1vw,0.5rem)]">
           {lang === 'ar' ? 'تصفح الأقسام' : 'Browse Categories'}
         </h2>
-        <p className="text-soft-white/40 text-[clamp(0.65rem,1.8vw,0.85rem)]">{lang === 'ar' ? 'اختر القسم اللي يعجبك' : 'Choose your favorite category'}</p>
+        <p className="text-soft-white/65 text-[clamp(0.65rem,1.8vw,0.85rem)]">{lang === 'ar' ? 'اختر القسم اللي يعجبك' : 'Choose your favorite category'}</p>
       </motion.div>
 
       <div className="fluid-wrap">

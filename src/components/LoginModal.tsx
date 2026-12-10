@@ -37,31 +37,31 @@ export default function LoginModal() {
               <h3 className="text-xl sm:text-2xl font-bold text-rose-gold font-heading">{lang === 'ar' ? '💜 تسجيل الدخول' : '💜 Sign In'}</h3>
               <button onClick={() => setShowLogin(false)} className="p-2 hover:bg-velvet/20 rounded-lg"><X size={20} className="text-soft-white/60" /></button>
             </div>
-            <p className="text-soft-white/40 text-sm mb-6">{lang === 'ar' ? 'سجل دخولك للاستمتاع بتجربة تسوق مميزة' : 'Sign in to enjoy a unique shopping experience'}</p>
+            <p className="text-soft-white/65 text-sm mb-6">{lang === 'ar' ? 'سجل دخولك للاستمتاع بتجربة تسوق مميزة' : 'Sign in to enjoy a unique shopping experience'}</p>
             <div className="space-y-4">
               <div>
                 <label className="text-sm text-soft-white/60 flex items-center gap-2 mb-1.5"><User size={14} />{lang === 'ar' ? 'الاسم' : 'Name'}</label>
                 <input type="text" value={name} onChange={(e) => setName(e.target.value)} placeholder={lang === 'ar' ? 'ادخل اسمك...' : 'Your name...'}
-                  className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-sm" />
+                  className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/55 focus:outline-none focus:border-velvet text-sm" />
                 {errors.name && <p className="text-rose-warm text-xs mt-1">{errors.name}</p>}
               </div>
               <div>
                 <label className="text-sm text-soft-white/60 flex items-center gap-2 mb-1.5"><Phone size={14} />{lang === 'ar' ? 'رقم الهاتف' : 'Phone'}</label>
                 <input type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="01XXXXXXXXX" dir="ltr"
-                  className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-sm" />
+                  className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/55 focus:outline-none focus:border-velvet text-sm" />
                 {errors.phone && <p className="text-rose-warm text-xs mt-1">{errors.phone}</p>}
               </div>
               <div>
                 <label className="text-sm text-soft-white/60 flex items-center gap-2 mb-1.5"><Calendar size={14} />{lang === 'ar' ? 'العمر' : 'Age'}</label>
                 <input type="number" value={age} onChange={(e) => setAge(e.target.value)} placeholder={lang === 'ar' ? 'عمرك...' : 'Age...'} min="18" dir="ltr"
-                  className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/20 focus:outline-none focus:border-velvet text-sm" />
+                  className="w-full bg-midnight-light/50 border border-velvet/20 rounded-xl px-4 py-3 text-soft-white placeholder:text-soft-white/55 focus:outline-none focus:border-velvet text-sm" />
                 {errors.age && <p className="text-rose-warm text-xs mt-1">{errors.age}</p>}
               </div>
               <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={handleSubmit}
                 className="w-full py-3 sm:py-4 bg-gradient-to-r from-velvet to-velvet-light rounded-xl text-white font-bold text-lg shadow-lg shadow-velvet/30 mt-2">
                 {lang === 'ar' ? '🚀 دخول' : '🚀 Sign In'}
               </motion.button>
-              <p className="text-soft-white/20 text-[10px] text-center mt-2">{lang === 'ar' ? 'بتسجيل دخولك أنت توافق أنك فوق 18 سنة' : 'By signing in you confirm you are 18+'}</p>
+              <p className="text-soft-white/55 text-[10px] text-center mt-2">{lang === 'ar' ? 'بتسجيل دخولك أنت توافق أنك فوق 18 سنة' : 'By signing in you confirm you are 18+'}</p>
             </div>
           </motion.div>
         </>
