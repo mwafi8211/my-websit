@@ -18,6 +18,7 @@ export default function ProductDetail() {
 
   const pushedRef = useRef(false);
   const [copied, setCopied] = useState(false);
+  const [copyFallback, setCopyFallback] = useState<string | null>(null);
 
   useEffect(() => {
     if (!selectedProduct) {
@@ -25,6 +26,7 @@ export default function ProductDetail() {
       setCurrentImage(0);
       setQuantity(1);
       setCopied(false);
+      setCopyFallback(null);
       return;
     }
 
@@ -54,14 +56,43 @@ export default function ProductDetail() {
     }
   };
 
+  const copyText = async (text: string) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch {
+      // fall through to the legacy path
+    }
+    try {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.top = '-1000px';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(area);
+      return ok;
+    } catch {
+      return false;
+    }
+  };
+
   const handleCopyLink = async () => {
     const url = productUrl(selectedProduct.id);
-    try {
-      await navigator.clipboard.writeText(url);
+    const ok = await copyText(url);
+    if (ok) {
       setCopied(true);
+      setCopyFallback(null);
       window.setTimeout(() => setCopied(false), 2200);
-    } catch {
-      window.prompt(lang === 'ar' ? 'انسخ رابط المنتج' : 'Copy product link', url);
+    } else {
+      setCopied(false);
+      setCopyFallback(url);
+      window.setTimeout(() => setCopyFallback(null), 8000);
     }
   };
 
@@ -163,6 +194,13 @@ export default function ProductDetail() {
                       <button onClick={() => setQuantity(Math.min(selectedProduct.stock, quantity + 1))} className="w-8 h-8 rounded-lg bg-velvet/20 flex items-center justify-center hover:bg-velvet/40 transition-colors text-soft-white font-bold">+</button>
                     </div>
                   </div>
+                  {copyFallback && (
+                    <div className="rounded-xl border border-velvet/30 bg-midnight-light/40 p-3">
+                      <p className="mb-2 text-xs text-soft-white/60">{lang === 'ar' ? 'انسخ رابط المنتج' : 'Copy the product link'}</p>
+                      <input readOnly value={copyFallback} dir="ltr" onClick={e => (e.target as HTMLInputElement).select()}
+                        className="w-full rounded-lg bg-midnight-dark/70 px-3 py-2 text-xs text-soft-white outline-none" />
+                    </div>
+                  )}
                   <div className="flex gap-3">
                     <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={handleAddToCart}
                       className="flex-1 py-3 sm:py-4 bg-gradient-to-r from-velvet to-velvet-light rounded-xl text-white font-bold flex items-center justify-center gap-2 shadow-lg shadow-velvet/30">
