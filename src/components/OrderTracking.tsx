@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Package, CheckCircle, Truck, MapPin, Clock } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { supabase } from '../lib/supabase';
+import { useSettings } from '../hooks/useSettings';
 
 const statusSteps = [
   { key: 'ordered', labelAr: 'تم الطلب', labelEn: 'Ordered', icon: Clock },
@@ -13,6 +14,7 @@ const statusSteps = [
 
 export default function OrderTracking() {
   const { lang, orders, showOrderTracking, setShowOrderTracking, removeOrder } = useStore();
+  const { settings } = useSettings();
   const [liveStatuses, setLiveStatuses] = useState<Record<string, string>>({});
 
 useEffect(() => {
@@ -55,7 +57,14 @@ useEffect(() => {
                 <button onClick={() => setShowOrderTracking(false)} className="p-2 hover:bg-velvet/20 rounded-lg"><X size={20} className="text-soft-white/60" /></button>
               </div>
               {orders.length === 0 ? (
-                <div className="text-center py-16"><p className="text-5xl mb-4">📦</p><p className="text-soft-white/65 text-lg">{lang === 'ar' ? 'لا توجد طلبات بعد' : 'No orders yet'}</p></div>
+                <div className="text-center py-16">
+                  <p className="text-5xl mb-4">📦</p>
+                  <p className="text-soft-white/65 text-lg">{lang === 'ar' ? 'لا توجد طلبات بعد' : 'No orders yet'}</p>
+                  <a href={`https://wa.me/${settings.whatsapp_number}`} target="_blank" rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 mt-4 text-rose-gold hover:text-rose-pink transition-colors text-sm font-medium">
+                    {lang === 'ar' ? 'لو طلبت من جهاز تانى كلمنا على واتساب' : 'Ordered from another device? Message us on WhatsApp'}
+                  </a>
+                </div>
               ) : (
                 <div className="space-y-6">
                   {orders.map(order => {
