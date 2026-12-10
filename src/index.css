@@ -66,6 +66,11 @@ body {
   50% { transform: translateY(-10px); }
 }
 
+.nav-solid {
+  background: #08080e;
+  border-bottom: 1px solid rgba(236, 0, 140, 0.3);
+}
+
 .glass-effect {
   background: rgba(0, 0, 0, 0.85);
   backdrop-filter: blur(14px);
