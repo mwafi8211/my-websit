@@ -57,16 +57,21 @@ function PageContent() {
 }
 
 export default function App() {
-  const { activePage } = useStore();
+  const { activePage, lang } = useStore();
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   }, [activePage]);
 
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  }, [lang]);
+
   return (
     <div
       className="min-h-screen bg-midnight-dark text-soft-white font-body"
-      dir="rtl"
+      dir={lang === "ar" ? "rtl" : "ltr"}
     >
       <CursorGlow />
       <Navbar />

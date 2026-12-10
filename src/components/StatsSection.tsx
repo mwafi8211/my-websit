@@ -1,13 +1,27 @@
+import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useStore } from '../store/useStore';
+import { supabase } from '../lib/supabase';
 
 export default function StatsSection() {
   const { lang } = useStore();
+  const [productCount, setProductCount] = useState<number | null>(null);
+
+  useEffect(() => {
+    supabase
+      .from('products')
+      .select('id', { count: 'exact', head: true })
+      .eq('is_active', true)
+      .then(({ count }) => { if (typeof count === 'number') setProductCount(count); });
+  }, []);
+
   const stats = [
-    { value: '10K+', labelAr: 'عميل سعيد', labelEn: 'Customers', icon: '😍' },
-    { value: '500+', labelAr: 'منتج', labelEn: 'Products', icon: '🎁' },
-    { value: '99%', labelAr: 'رضا', labelEn: 'Satisfaction', icon: '⭐' },
-    { value: '24/7', labelAr: 'دعم', labelEn: 'Support', icon: '💬' },
+    productCount && productCount > 0
+      ? { value: `${productCount}`, labelAr: 'منتج', labelEn: 'Products', icon: '🎁' }
+      : { value: 'هدايا', labelAr: 'منتجات مختارة', labelEn: 'Curated gifts', icon: '🎁' },
+    { value: '2-5', labelAr: 'أيام توصيل', labelEn: 'Days delivery', icon: '🚚' },
+    { value: 'سرى', labelAr: 'تغليف', labelEn: 'Discreet packing', icon: '🔒' },
+    { value: 'COD', labelAr: 'الدفع عند الاستلام', labelEn: 'Cash on delivery', icon: '💵' },
   ];
 
   return (

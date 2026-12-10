@@ -100,7 +100,7 @@ export default function CheckoutModal() {
                   <h4 className="text-[clamp(1rem,3vw,1.5rem)] font-bold text-soft-white mb-2">{lang === 'ar' ? 'شكراً لطلبك!' : 'Thank you!'}</h4>
                   <p className="text-soft-white/50 text-[clamp(0.75rem,2vw,0.9rem)] mb-2">{lang === 'ar' ? 'رقم الطلب' : 'Order ID'}: <span className="text-rose-gold font-bold">{orderId}</span></p>
                   <p className="text-soft-white/60 text-[clamp(0.7rem,2vw,0.85rem)] bg-midnight-light/30 rounded-xl p-4 mt-4">{lang === 'ar' ? `مرحباً ${customerName}، تم تأكيد الأوردر يا فندم 🔥
-مدة التوصيل من 3 لـ 4 أيام عمل 🚚💗
+مدة التوصيل من 2 لـ 5 أيام عمل 🚚💗
 
 وسيتم التواصل مع حضرتك بمكالمة تليفون قبل الوصول للتسليم 📞
 
