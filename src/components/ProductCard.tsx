@@ -52,7 +52,7 @@ export default function ProductCard({ product, index = 0 }: Props) {
               {lang === 'ar' ? 'جديد' : 'NEW'}
             </span>
           )}
-          {product.isOffer && product.discount && (
+          {product.isOffer && product.discount > 0 && (
             <span className="bg-midnight-dark/70 backdrop-blur-sm border border-deep-red text-deep-red text-[0.7rem] md:text-[0.78rem] px-2.5 py-1 rounded-full font-bold shadow-[0_0_10px_rgba(199,21,133,0.5)]">
               -{product.discount}%
             </span>
