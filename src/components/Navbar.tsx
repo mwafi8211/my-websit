@@ -31,7 +31,7 @@ export default function Navbar() {
           >
             <span className="text-[clamp(1.2rem,3.5vw,1.8rem)]">💜</span>
             <h1 dir="ltr" className="text-[clamp(0.75rem,2.2vw,1rem)] font-bold text-gradient font-heading leading-tight">
-              SAADA @ Crazy
+              CRAZY
             </h1>
           </motion.div>
 

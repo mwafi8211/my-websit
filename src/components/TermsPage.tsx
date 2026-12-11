@@ -39,7 +39,7 @@ export default function TermsPage() {
         {
           title: "مين إحنا",
           lines: [
-            "SAADA @ Crazy متجر إلكترونى مصرى ببيع منتجات العناية والخصوصية للبالغين، والتوصيل لكل المحافظات.",
+            "CRAZY متجر إلكترونى مصرى ببيع منتجات العناية والخصوصية للبالغين، والتوصيل لكل المحافظات.",
             "الموقع مخصص للبالغين 18 سنة أو أكثر.",
           ],
         },
@@ -81,7 +81,7 @@ export default function TermsPage() {
         {
           title: "Who We Are",
           lines: [
-            "SAADA @ Crazy is an Egyptian online store selling intimate care and wellness products, with delivery to all governorates.",
+            "CRAZY is an Egyptian online store selling intimate care and wellness products, with delivery to all governorates.",
             "This store is intended for adults aged 18 and over.",
           ],
         },

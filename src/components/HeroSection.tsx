@@ -39,7 +39,7 @@ export default function HeroSection() {
             transition={{ duration: 0.5, delay: 0.08 }}
             className="h-display text-soft-white mb-4"
           >
-            <span dir="ltr">SAADA @ Crazy</span>
+            <span dir="ltr">CRAZY</span>
           </motion.h1>
 
           <motion.p
