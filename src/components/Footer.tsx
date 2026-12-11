@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="fluid-wrap py-[clamp(1.2rem,4vw,2.5rem)]">
         <div className="grid grid-cols-2 min-[640px]:grid-cols-3 gap-[clamp(1rem,3vw,2rem)]">
           <div className="col-span-2 min-[640px]:col-span-1">
-            <div className="flex items-center gap-2 mb-2"><span className="text-xl">💜</span><h3 className="text-sm font-bold text-gradient font-heading">{lang === 'ar' ? 'السعادة الزوجية' : 'Marital Happiness'}</h3></div>
+            <div className="flex items-center gap-2 mb-2"><span className="text-xl">💜</span><h3 dir="ltr" className="text-sm font-bold text-gradient font-heading">SAADA @ Crazy</h3></div>
             <p className="text-soft-white/65 text-xs leading-relaxed">{lang === 'ar' ? 'مش مجرد منتجات... دي أول خطوة في ليلة مش هتتنسى' : "Not just products... It's the first step to an unforgettable night"}</p>
           </div>
           <div>
@@ -32,7 +32,7 @@ export default function Footer() {
           </div>
         </div>
         <div className="border-t border-velvet/10 mt-4 pt-4 flex flex-col min-[640px]:flex-row items-center justify-between gap-2">
-          <p className="text-soft-white/55 text-[10px] text-center">© {new Date().getFullYear()} {lang === 'ar' ? 'السعادة الزوجية' : 'Marital Happiness'}</p>
+          <p className="text-soft-white/55 text-[10px] text-center">© {new Date().getFullYear()} <span dir="ltr">SAADA @ Crazy</span></p>
           <motion.p className="text-soft-white/55 text-[10px] flex items-center gap-1" animate={{ opacity: [0.3, 0.7, 0.3] }} transition={{ duration: 3, repeat: Infinity }}>
             {lang === 'ar' ? 'صنع بـ' : 'Made with'} <Heart className="w-2.5 h-2.5 text-rose-pink fill-rose-pink" />
           </motion.p>

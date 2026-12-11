@@ -35,6 +35,8 @@ export default function CheckoutModal() {
   const [couponError, setCouponError] = useState('');
   const [orderPlaced, setOrderPlaced] = useState(false);
   const [orderId, setOrderId] = useState('');
+  const [placedTotal, setPlacedTotal] = useState(0);
+  const [placedWallet, setPlacedWallet] = useState(false);
   const [transferImage, setTransferImage] = useState<string | null>(null);
   const [transferImageFile, setTransferImageFile] = useState<File | null>(null);
   const [copied, setCopied] = useState(false);
@@ -52,14 +54,13 @@ export default function CheckoutModal() {
   const handlePlaceOrder = async () => {
     if (!address || !governorate) return;
     if (customerName.trim().length < 2 || customerPhone.trim().length < 10) return;
-    if (paymentMethod === 'wallet' && !transferImage) return;
     if (joinLuckyDraw && total < luckyDrawMinOrder) return;
     const id = 'ORD-' + Date.now().toString(36).toUpperCase();
     setSubmitting(true);
     setSubmitError('');
     const result = await addOrder(
       { id, items: [...cart], total, status: 'ordered', date: new Date().toLocaleDateString('ar-EG'), paymentMethod: paymentMethod === 'cod' ? (lang === 'ar' ? 'الدفع عند الاستلام' : 'Cash on Delivery') : (lang === 'ar' ? 'محفظة إلكترونية' : 'E-Wallet'), governorate, address, joinLuckyDraw, secondPhone: secondPhone.trim(), customerName: customerName.trim(), customerPhone: customerPhone.trim() },
-      paymentMethod === 'wallet' ? transferImageFile ?? undefined : undefined
+      undefined
     );
     setSubmitting(false);
     if (!result.ok) {
@@ -67,11 +68,13 @@ export default function CheckoutModal() {
       return;
     }
     setOrderId(result.id || id);
+    setPlacedTotal(total);
+    setPlacedWallet(paymentMethod === 'wallet');
     clearCart(); clearDiscount(); setOrderPlaced(true);
   };
 
   const handleClose = () => { clearDiscount(); setShowCheckout(false); setOrderPlaced(false); setOrderId(''); setAddress(''); setGovernorate(''); setCouponInput(''); setCouponError(''); setTransferImage(null); setTransferImageFile(null); setSubmitError(''); setSubmitting(false); };
-  const canPlaceOrder = customerName.trim().length >= 2 && customerPhone.trim().length >= 10 && address && governorate && (paymentMethod === 'cod' || (paymentMethod === 'wallet' && transferImage)) && !(joinLuckyDraw && total < luckyDrawMinOrder);
+  const canPlaceOrder = customerName.trim().length >= 2 && customerPhone.trim().length >= 10 && address && governorate && !(joinLuckyDraw && total < luckyDrawMinOrder);
 
   return (
     <AnimatePresence>
@@ -99,6 +102,12 @@ export default function CheckoutModal() {
                   </motion.div>
                   <h4 className="text-[clamp(1rem,3vw,1.5rem)] font-bold text-soft-white mb-2">{lang === 'ar' ? 'شكراً لطلبك!' : 'Thank you!'}</h4>
                   <p className="text-soft-white/70 text-[clamp(0.75rem,2vw,0.9rem)] mb-2">{lang === 'ar' ? 'رقم الطلب' : 'Order ID'}: <span className="text-rose-gold font-bold">{orderId}</span></p>
+                  <a href={`https://wa.me/${settings.whatsapp_number}?text=${encodeURIComponent(lang === 'ar' ? (placedWallet ? `السلام عليكم، ده إثبات تحويل أوردر ${orderId} بمبلغ ${placedTotal} ج.م` : `السلام عليكم، عندي استفسار عن أوردر ${orderId}`) : (placedWallet ? `Hello, here is the transfer proof for order ${orderId}, amount ${placedTotal} EGP` : `Hello, I have a question about order ${orderId}`))}`}
+                    target="_blank" rel="noopener noreferrer"
+                    className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/10 py-3 text-sm font-bold text-[#25D366] transition-colors hover:bg-[#25D366]/20">
+                    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347" /></svg>
+                    {lang === 'ar' ? (placedWallet ? 'ابعت صورة التحويل على واتساب' : 'كلّمنا على واتساب') : (placedWallet ? 'Send the transfer screenshot on WhatsApp' : 'Message us on WhatsApp')}
+                  </a>
                   <p className="text-soft-white/60 text-[clamp(0.7rem,2vw,0.85rem)] bg-midnight-light/30 rounded-xl p-4 mt-4">{lang === 'ar' ? `مرحباً ${customerName}، تم تأكيد الأوردر يا فندم 🔥
 مدة التوصيل من 2 لـ 5 أيام عمل 🚚💗
 
@@ -177,16 +186,13 @@ export default function CheckoutModal() {
                             </button>
                           </div>
                         </div>
-                        <label className="block cursor-pointer">
-                          <div className={`border-2 border-dashed rounded-xl p-6 text-center transition-all ${transferImage ? 'border-green-500/50' : 'border-velvet/30'}`}>
-                            {transferImage ? (
-                              <div><img src={transferImage} alt="" className="max-h-24 mx-auto rounded-lg" /><p className="text-xs text-green-400 mt-2">✅ {lang === 'ar' ? 'الصورة اترفعت هنراجع عليها ونأكد الأوردر' : 'Uploaded'}</p></div>
-                            ) : (
-                              <div><Upload className="mx-auto mb-2 w-6 h-6 text-velvet-light" /><p className="text-sm text-soft-white/60">{lang === 'ar' ? 'ارفع صورة التحويل' : 'Upload screenshot'}</p></div>
-                            )}
-                          </div>
-                          <input type="file" accept="image/*" onChange={handleImageUpload} className="hidden" />
-                        </label>
+                        <div className="rounded-xl border border-[#25D366]/40 bg-[#25D366]/10 p-4 text-center">
+                          <p className="text-[clamp(0.7rem,2vw,0.85rem)] text-soft-white/80 leading-relaxed">
+                            {lang === 'ar'
+                              ? 'بعد ما تحوّل، أكّد الطلب وهتلاقى زرار واتساب جاهز — ابعت عليه صورة التحويل مع رقم الأوردر.'
+                              : 'After transferring, place the order — a WhatsApp button will appear so you can send the transfer screenshot with your order number.'}
+                          </p>
+                        </div>
                       </motion.div>
                     )}
                   </div>

@@ -30,8 +30,8 @@ export default function Navbar() {
             onClick={() => setActivePage('home')}
           >
             <span className="text-[clamp(1.2rem,3.5vw,1.8rem)]">💜</span>
-            <h1 className="text-[clamp(0.75rem,2.2vw,1rem)] font-bold text-gradient font-heading leading-tight">
-              {lang === 'ar' ? 'السعادة الزوجية' : 'Marital Happiness'}
+            <h1 dir="ltr" className="text-[clamp(0.75rem,2.2vw,1rem)] font-bold text-gradient font-heading leading-tight">
+              SAADA @ Crazy
             </h1>
           </motion.div>
 
