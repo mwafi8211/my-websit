@@ -8,9 +8,10 @@ export default function HeartShippingProgress() {
   useEffect(() => { fetchFreeShippingThreshold(); }, []);
 
   const total = cart.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  const hasFreeItem = cart.some(item => item.product.free_shipping);
   const remaining = Math.max(freeShippingThreshold - total, 0);
-  const percent = Math.min((total / freeShippingThreshold) * 100, 100);
-  const isComplete = total >= freeShippingThreshold;
+  const percent = hasFreeItem ? 100 : Math.min((total / freeShippingThreshold) * 100, 100);
+  const isComplete = hasFreeItem || total >= freeShippingThreshold;
 
   return (
     <div className="px-[clamp(0.7rem,2.5vw,1.1rem)] pt-3 pb-1">
