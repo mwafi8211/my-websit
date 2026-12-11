@@ -31,7 +31,7 @@ export const useCategories = () => {
         ...data.map((c: any) => ({
           id: c.name, // نستخدم الاسم كـ id عشان يفضل متوافق مع filter المنتجات (p.category)
           name: c.name,
-          nameEn: c.name_en || '',
+          nameEn: c.name_en || c.name || '',
           icon: c.icon || defaultIcon,
         })),
       ];

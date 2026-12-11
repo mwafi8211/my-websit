@@ -1,9 +1,10 @@
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ShoppingCart, Heart, ChevronRight, ChevronLeft, Link2, Check } from 'lucide-react';
+import { X, ShoppingCart, Heart, ChevronRight, ChevronLeft, Link2, Check, MessageCircle } from 'lucide-react';
 import { useStore } from '../store/useStore';
 import { useProducts } from '../hooks/useProducts';
 import { productHash, productUrl } from '../lib/productLink';
+import { useSettings } from '../hooks/useSettings';
 import ProductCard from './ProductCard';
 
 export default function ProductDetail() {
@@ -12,6 +13,7 @@ export default function ProductDetail() {
     addToCart, addToWishlist, removeFromWishlist, isInWishlist, addFlyingHeart
   } = useStore();
   const { products } = useProducts();
+  const { settings } = useSettings();
   const [currentImage, setCurrentImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const allImages = selectedProduct ? [selectedProduct.image, ...(selectedProduct.images || [])].filter(Boolean) : [];
@@ -101,6 +103,10 @@ export default function ProductDetail() {
   const inWishlist = isInWishlist(selectedProduct.id);
   const outOfStock = !selectedProduct.stock || selectedProduct.stock <= 0;
   const similar = products.filter(p => p.category === selectedProduct.category && p.id !== selectedProduct.id).slice(0, 4);
+  const waMessage = lang === 'ar'
+    ? `السلام عليكم، عندي سؤال عن المنتج: ${selectedProduct.name} — ${productUrl(selectedProduct.id)}`
+    : `Hello, I have a question about: ${selectedProduct.nameEn} — ${productUrl(selectedProduct.id)}`;
+  const waHref = `https://wa.me/${settings.whatsapp_number}?text=${encodeURIComponent(waMessage)}`;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     if (outOfStock) return;
@@ -221,6 +227,11 @@ export default function ProductDetail() {
                       {copied ? <Check size={20} className="text-emerald-400" /> : <Link2 size={20} className="text-soft-white/60" />}
                     </motion.button>
                   </div>
+                  <a href={waHref} target="_blank" rel="noopener noreferrer"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-[#25D366]/40 bg-[#25D366]/10 py-3 text-sm font-bold text-[#25D366] transition-colors hover:bg-[#25D366]/20 sm:text-base">
+                    <MessageCircle size={18} />
+                    {lang === 'ar' ? 'استفسر عن المنتج على واتساب' : 'Ask about this product on WhatsApp'}
+                  </a>
                   <div className="grid grid-cols-2 gap-2 sm:gap-3 pt-4 border-t border-velvet/10">
                     <div className="text-center p-2 sm:p-3 bg-midnight-light/30 rounded-xl"><p className="text-3xl sm:text-4xl mb-1">📦</p><p className="text-xs sm:text-sm text-soft-white/65">{lang === 'ar' ? 'شحن سري' : 'Discreet Shipping'}</p></div>
                     <div className="text-center p-2 sm:p-3 bg-midnight-light/30 rounded-xl"><p className="text-3xl sm:text-4xl mb-1">✅</p><p className="text-xs sm:text-sm text-soft-white/65">{lang === 'ar' ? 'ضمان الجودة' : 'Quality Guarantee'}</p></div>

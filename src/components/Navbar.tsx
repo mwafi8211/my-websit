@@ -56,13 +56,13 @@ export default function Navbar() {
           </div>
 
           <div className="flex items-center gap-[clamp(0.3rem,1.2vw,0.6rem)]">
-            <button onClick={() => setShowSearch(!showSearch)} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 hover:text-rose-gold transition-colors">
+            <button aria-label={lang === 'ar' ? 'بحث' : 'Search'} onClick={() => setShowSearch(!showSearch)} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 hover:text-rose-gold transition-colors">
               <Search className="w-[clamp(1.5rem,3.8vw,1.7rem)] h-[clamp(1.5rem,3.8vw,1.7rem)]" />
             </button>
-            <button onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 hover:text-rose-gold transition-colors">
+            <button aria-label={lang === 'ar' ? 'تغيير اللغة' : 'Switch language'} onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 hover:text-rose-gold transition-colors">
               <Globe className="w-[clamp(1.5rem,3.8vw,1.7rem)] h-[clamp(1.5rem,3.8vw,1.7rem)]" />
             </button>
-            <button onClick={() => setActivePage('wishlist')} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 hover:text-rose-pink transition-colors relative">
+            <button aria-label={lang === 'ar' ? 'المفضلة' : 'Wishlist'} onClick={() => setActivePage('wishlist')} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 hover:text-rose-pink transition-colors relative">
               <Heart className="w-[clamp(1.5rem,3.8vw,1.7rem)] h-[clamp(1.5rem,3.8vw,1.7rem)]" fill={wishlist.length > 0 ? '#f0a6ca' : 'none'} />
               {wishlist.length > 0 && (
                 <span className="absolute top-0 left-0 w-[clamp(1.2rem,2.8vw,1.4rem)] h-[clamp(1.2rem,2.8vw,1.4rem)] bg-rose-pink text-midnight text-[clamp(0.65rem,1.5vw,0.8rem)] font-bold rounded-full flex items-center justify-center">
@@ -70,10 +70,10 @@ export default function Navbar() {
                 </span>
               )}
             </button>
-            <button onClick={() => setShowOrderTracking(true)} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 hover:text-rose-gold transition-colors hidden min-[540px]:block">
+            <button aria-label={lang === 'ar' ? 'تتبع الطلب' : 'Track order'} onClick={() => setShowOrderTracking(true)} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 hover:text-rose-gold transition-colors hidden min-[540px]:block">
               <Package className="w-[clamp(1.5rem,3.8vw,1.7rem)] h-[clamp(1.5rem,3.8vw,1.7rem)]" />
             </button>
-            <motion.button onClick={() => setShowCart(!showCart)}
+            <motion.button aria-label={lang === 'ar' ? 'السلة' : 'Cart'} onClick={() => setShowCart(!showCart)}
               animate={cartPulse ? { scale: [1, 1.35, 0.9, 1.15, 1] } : {}}
               transition={{ duration: 0.6, ease: 'easeInOut' }}
               className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 hover:text-rose-gold transition-colors relative">
@@ -85,10 +85,10 @@ export default function Navbar() {
                 </motion.span>
               )}
             </motion.button>
-            <button onClick={() => user ? setActivePage('profile') : setShowLogin(true)} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 hover:text-rose-gold transition-colors">
+            <button aria-label={lang === 'ar' ? 'حسابي' : 'My account'} onClick={() => user ? setActivePage('profile') : setShowLogin(true)} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 hover:text-rose-gold transition-colors">
               <User className="w-[clamp(1.5rem,3.8vw,1.7rem)] h-[clamp(1.5rem,3.8vw,1.7rem)]" />
             </button>
-            <button onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 min-[640px]:hidden">
+            <button aria-label={lang === 'ar' ? 'القائمة' : 'Menu'} onClick={() => setMobileMenuOpen(!mobileMenuOpen)} className="p-[clamp(0.8rem,2vw,1rem)] text-soft-white/70 min-[640px]:hidden">
               {mobileMenuOpen ? <X className="w-[clamp(1.6rem,4.2vw,1.9rem)] h-[clamp(1.6rem,4.2vw,1.9rem)]" /> : <Menu className="w-[clamp(1.6rem,4.2vw,1.9rem)] h-[clamp(1.6rem,4.2vw,1.9rem)]" />}
             </button>
           </div>
