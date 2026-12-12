@@ -68,7 +68,7 @@ export default function CheckoutModal() {
       return;
     }
     setOrderId(result.id || id);
-    setPlacedTotal(total);
+    setPlacedTotal(typeof result.total === 'number' ? result.total : total);
     setPlacedWallet(paymentMethod === 'wallet');
     clearCart(); clearDiscount(); setOrderPlaced(true);
   };
